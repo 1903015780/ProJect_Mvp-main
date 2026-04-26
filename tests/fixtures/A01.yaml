@@ -1,0 +1,36 @@
+rule:
+  id: A01
+  name: required_fields
+  layer: A
+  severity: ERROR
+  check: not_null
+  target: std_point_catalog
+  columns: [point_id, station_code, md_entity_type, md_code, point_name_std, batch_id]
+
+# 必须命中：point_name_std 为空串
+positive:
+  std_point_catalog:
+    - point_id: PT-T1
+      station_code: SPICJSCZ003
+      md_entity_type: U
+      md_code: U001
+      point_name_std: ""
+      rt_point_id: PT001
+      indicator_code: JS-DG-TRD-001
+      unit: MW
+      mapping_status: CONFIRMED
+      batch_id: RUN-TEST
+
+# 必须放行：六列全非空
+negative:
+  std_point_catalog:
+    - point_id: PT-T1
+      station_code: SPICJSCZ003
+      md_entity_type: U
+      md_code: U001
+      point_name_std: 机组有功
+      rt_point_id: PT001
+      indicator_code: JS-DG-TRD-001
+      unit: MW
+      mapping_status: CONFIRMED
+      batch_id: RUN-TEST

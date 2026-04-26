@@ -1,0 +1,25 @@
+rule:
+  id: B03
+  name: evidence_verdict_enum
+  layer: B
+  severity: ERROR
+  check: value_in_set
+  target: std_point_evidence
+  column: verdict
+  values: [CONFIRMED, PENDING, UNMATCHED]
+
+positive:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241', batch_id: RUN-TEST}
+  std_point_evidence:
+    - {evidence_id: EV-1, point_id: PT-T1, layer: 'SPIC桥接',
+       source_file: f.xlsx, verdict: 'WHAT', batch_id: RUN-TEST}
+
+negative:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241', batch_id: RUN-TEST}
+  std_point_evidence:
+    - {evidence_id: EV-1, point_id: PT-T1, layer: 'SPIC桥接',
+       source_file: f.xlsx, verdict: 'CONFIRMED', batch_id: RUN-TEST}

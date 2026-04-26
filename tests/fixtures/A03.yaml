@@ -1,0 +1,17 @@
+rule:
+  id: A03
+  name: md_code_polymorphic_fk
+  layer: A
+  severity: ERROR
+  check: polymorphic_fk
+  target: std_point_catalog
+
+positive:   # md_entity_type=S 但 md_code 不在 md_station
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: NOT_EXIST, batch_id: RUN-TEST}
+
+negative:   # S + 30000241 命中 md_station（大有风电）
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241', batch_id: RUN-TEST}

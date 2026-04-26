@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-family); background: #fff; padding: 16px 20px; }
+  .section { padding-bottom: 13px; margin-bottom: 13px; border-bottom: 1px solid #f0f0f0; }
+  .section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .label { font-size: 10px; color: #bbb; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+  .stack { font-size: 13px; line-height: 1.6; color: #000000e0; }
+  .code-family { font-size: 13px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; color: #c41d7f; }
+  .weights { display: flex; gap: 28px; align-items: baseline; }
+  .w-item { display: flex; flex-direction: column; gap: 3px; }
+  .w-sample { font-size: 22px; color: #000000e0; }
+  .w-label { font-size: 10px; color: #bbb; }
+  .colors { display: flex; flex-direction: column; gap: 7px; }
+  .color-row { display: flex; align-items: center; gap: 10px; }
+  .color-swatch { width: 28px; height: 20px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.06); flex-shrink: 0; }
+  .color-name { font-size: 12px; color: #000000a6; width: 100px; }
+  .color-hex  { font-size: 11px; font-family: monospace; color: #bbb; }
+  .color-text-sample { font-size: 13px; }
+  .numeric-demo { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; font-size: 14px; line-height: 1.6; color: #000000e0; }
+  .tag { display: inline-block; background: #e6f4ff; color: #1677ff; border: 1px solid #91caff; border-radius: 3px; padding: 0 5px; font-size: 10px; font-family: monospace; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<div class="section">
+  <div class="label">Sans-serif Stack (UI font)</div>
+  <div class="stack">-apple-system · BlinkMacSystemFont · <strong>Segoe UI</strong> · Roboto · Helvetica Neue · Arial · Noto Sans · sans-serif</div>
+  <div style="margin-top:5px;font-size:12px;color:#000000a6">ABCDEFGHIJKLMNOPQRSTUVWXYZ &nbsp; abcdefghijklmnopqrstuvwxyz &nbsp; 0123456789 &nbsp; 中文字体</div>
+</div>
+
+<div class="section">
+  <div class="label">Monospace Stack (code)</div>
+  <div class="code-family">SFMono-Regular · Consolas · Liberation Mono · Menlo · Courier</div>
+  <div style="margin-top:5px;font-size:12px;font-family:monospace;color:#c41d7f">const token = {'{'} colorPrimary: '#1677ff', fontSize: 14 {'}'}</div>
+</div>
+
+<div class="section">
+  <div class="label">Font Weight — 三种字重</div>
+  <div class="weights">
+    <div class="w-item">
+      <div class="w-sample" style="font-weight:400">Regular</div>
+      <div class="w-label">400 — 正文 · Body</div>
+    </div>
+    <div class="w-item">
+      <div class="w-sample" style="font-weight:500">Medium</div>
+      <div class="w-label">500 — 强调 · Emphasis</div>
+    </div>
+    <div class="w-item">
+      <div class="w-sample" style="font-weight:600">Semibold</div>
+      <div class="w-label">600 — 标题 · Heading (EN)</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="label">Font Color — 字体颜色（Light mode）</div>
+  <div class="colors">
+    <div class="color-row">
+      <div class="color-swatch" style="background:#000000e0"></div>
+      <div class="color-name">标题 / 一级文本</div>
+      <div class="color-hex">#000000E0</div>
+      <div class="color-text-sample" style="color:#000000e0">The quick brown fox</div>
+    </div>
+    <div class="color-row">
+      <div class="color-swatch" style="background:#000000a6"></div>
+      <div class="color-name">二级文本</div>
+      <div class="color-hex">#000000A6</div>
+      <div class="color-text-sample" style="color:#000000a6">The quick brown fox</div>
+    </div>
+    <div class="color-row">
+      <div class="color-swatch" style="background:#00000073"></div>
+      <div class="color-name">三级文本</div>
+      <div class="color-hex">rgba(0,0,0,0.45)</div>
+      <div class="color-text-sample" style="color:rgba(0,0,0,0.45)">The quick brown fox</div>
+    </div>
+    <div class="color-row">
+      <div class="color-swatch" style="background:#00000040"></div>
+      <div class="color-name">禁用文本</div>
+      <div class="color-hex">#00000040</div>
+      <div class="color-text-sample" style="color:#00000040">The quick brown fox</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="label">Tabular Numerals — 数字等宽对齐 <span class="tag">font-variant-numeric: tabular-nums</span></div>
+  <div style="display:flex;gap:32px">
+    <div>
+      <div style="font-size:10px;color:#bbb;margin-bottom:3px">Without (proportional)</div>
+      <div style="font-size:13px;color:#000000e0;line-height:1.8">
+        1,111,111.00<br>
+        8,888,888.00<br>
+        3,456,789.12
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;color:#bbb;margin-bottom:3px">With tabular-nums ✓</div>
+      <div class="numeric-demo">
+        1,111,111.00<br>
+        8,888,888.00<br>
+        3,456,789.12
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

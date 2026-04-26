@@ -1,0 +1,29 @@
+rule:
+  id: D08
+  name: timestamp_gaps
+  layer: D
+  severity: WARN
+  check: timestamp_gaps
+  source_file: placeholder.xlsx
+  sheet: sheet1
+  key_column: OCCUR_TIME
+  expected_freq_minutes: 5
+
+# positive：间隔 10 分钟（应为 5）
+positive:
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, CUR_022]
+      rows:
+        - ['2024-12-09 11:40:00', '10']
+        - ['2024-12-09 11:50:00', '11']
+
+# negative：连续 5 分钟
+negative:
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, CUR_022]
+      rows:
+        - ['2024-12-09 11:40:00', '10']
+        - ['2024-12-09 11:45:00', '11']
+        - ['2024-12-09 11:50:00', '12']

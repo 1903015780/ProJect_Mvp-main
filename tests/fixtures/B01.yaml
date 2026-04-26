@@ -1,0 +1,16 @@
+rule:
+  id: B01
+  name: evidence_point_id_fk
+  layer: B
+  severity: ERROR
+  check: sql
+  sql: |
+    SELECT e.point_id FROM std_point_evidence e
+    LEFT JOIN std_point_catalog c ON c.point_id = e.point_id
+    WHERE c.point_id IS NULL
+
+# DuckDB FK 约束阻止构造孤儿证据行；本规则作为 schema 漂移哨兵保留
+skip_positive: "FK(std_point_evidence.point_id) 阻止构造阳性样本；规则作为 schema 漂移哨兵"
+
+negative:   # 空 std_point_evidence 自然无孤儿
+  std_point_evidence: []

@@ -1,0 +1,35 @@
+rule:
+  id: C03
+  name: rt_point_id_resolvable
+  layer: C
+  severity: ERROR
+  check: excel_header_bridge
+  source_file: placeholder.xlsx
+  sheet: sheet1
+  id_column: OCCUR_TIME
+  value_columns_match_against: [indicator_code, point_name_raw]
+  require_mapping_status_not: [UNMATCHED]
+
+# positive：xlsx 列匹配到测点，但该测点 mapping_status=UNMATCHED
+positive:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       indicator_code: 'JS-DG-TRD-001', point_name_raw: '交易有功功率',
+       mapping_status: UNMATCHED, batch_id: RUN-TEST}
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, 交易有功功率]
+      rows: []
+
+# negative：命中的测点 mapping_status=CONFIRMED
+negative:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       indicator_code: 'JS-DG-TRD-001', point_name_raw: '交易有功功率',
+       mapping_status: CONFIRMED, batch_id: RUN-TEST}
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, 交易有功功率]
+      rows: []

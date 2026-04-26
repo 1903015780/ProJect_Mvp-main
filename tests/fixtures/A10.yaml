@@ -1,0 +1,21 @@
+rule:
+  id: A10
+  name: unit_canonical
+  layer: A
+  severity: ERROR
+  check: value_in_dict
+  target: std_point_catalog
+  column: unit
+  dict_type: INDICATOR_UNIT
+
+positive:   # foo 不是合法单位
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       unit: 'foo', batch_id: RUN-TEST}
+
+negative:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       unit: 'MW', batch_id: RUN-TEST}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-family); background: #fff; padding: 0; display: flex; gap: 0; height: 280px; overflow: hidden; }
+
+  /* Sider */
+  .sider { width: 200px; background: #001529; display: flex; flex-direction: column; flex-shrink: 0; }
+  .sider-logo { height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .sider-logo-mark { width: 24px; height: 24px; background: #1677ff; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+  .sider-logo-text { font-size: 14px; font-weight: 600; color: #fff; }
+  .menu { flex: 1; padding: 8px 0; overflow: hidden; }
+  .menu-item { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; font-size: 14px; color: rgba(255,255,255,0.65); cursor: pointer; transition: all 0.2s; }
+  .menu-item:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .menu-item.active { background: #1677ff; color: #fff; }
+  .menu-group { font-size: 11px; color: rgba(255,255,255,0.35); padding: 8px 16px 4px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .icon { width: 16px; height: 16px; opacity: 0.8; flex-shrink: 0; }
+
+  /* Top nav */
+  .top-nav { flex: 1; display: flex; flex-direction: column; }
+  .header { height: 48px; background: #fff; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; padding: 0 16px; gap: 20px; }
+  .breadcrumb { font-size: 13px; color: rgba(0,0,0,0.45); display: flex; align-items: center; gap: 6px; }
+  .breadcrumb .sep { color: #d9d9d9; }
+  .breadcrumb .current { color: rgba(0,0,0,0.88); }
+  .tabs { display: flex; align-items: flex-end; gap: 0; border-bottom: 2px solid #f0f0f0; padding: 0 16px; background: #fff; margin-top: 0; }
+  .tab { height: 36px; padding: 0 14px; font-size: 13px; color: rgba(0,0,0,0.65); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; display: flex; align-items: center; }
+  .tab:hover { color: #1677ff; }
+  .tab.active { color: #1677ff; border-bottom-color: #1677ff; font-weight: 500; }
+  .content { flex: 1; padding: 12px 16px; background: #f5f5f5; }
+</style>
+</head>
+<body>
+  <div class="sider">
+    <div class="sider-logo">
+      <div class="sider-logo-mark"><svg width="14" height="14" fill="white" viewBox="0 0 14 14"><path d="M7 0L0 12.5h14L7 0z" opacity="0.9"/></svg></div>
+      <div class="sider-logo-text">Ant Admin</div>
+    </div>
+    <div class="menu">
+      <div class="menu-group">Dashboard</div>
+      <div class="menu-item active">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+        Overview
+      </div>
+      <div class="menu-item">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><path d="M2 12 L5 8 L8 10 L11 6 L14 4"/><path d="M14 8v4H2V4"/></svg>
+        Analytics
+      </div>
+      <div class="menu-group">Management</div>
+      <div class="menu-item">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+        Users
+      </div>
+      <div class="menu-item">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M2 6h12M6 6v8"/></svg>
+        Content
+      </div>
+      <div class="menu-item">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg>
+        Settings
+      </div>
+    </div>
+  </div>
+
+  <div class="top-nav">
+    <div class="header">
+      <div class="breadcrumb">
+        <span>Home</span><span class="sep">/</span>
+        <span>Dashboard</span><span class="sep">/</span>
+        <span class="current">Overview</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab active">Overview</div>
+      <div class="tab">Real-time</div>
+      <div class="tab">Reports</div>
+      <div class="tab">Exports</div>
+    </div>
+    <div class="content">
+      <div style="font-size:12px;color:rgba(0,0,0,0.45)">Page content area — colorBgLayout #f5f5f5</div>
+    </div>
+  </div>
+</body>
+</html>

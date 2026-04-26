@@ -1,0 +1,528 @@
+/**
+ * Ant Design — Design Tokens
+ * CSS Custom Properties derived from antd theme seed + default tokens
+ * Source: components/theme/themes/seed.ts + default/colors.ts
+ */
+
+:root {
+  /* ============================================================
+     BRAND / PRESET COLOR PALETTES (10-step scales)
+     Generated via @ant-design/colors algorithm
+  ============================================================ */
+
+  /* Blue (Primary / Daybreak Blue) */
+  --blue-1: #e6f4ff;
+  --blue-2: #bae0ff;
+  --blue-3: #91caff;
+  --blue-4: #69b1ff;
+  --blue-5: #4096ff;
+  --blue-6: #1677ff;
+  --blue-7: #0958d9;
+  --blue-8: #003eb3;
+  --blue-9: #002c8c;
+  --blue-10: #001d66;
+
+  /* Green (Polar Green / Success) */
+  --green-1: #f6ffed;
+  --green-2: #d9f7be;
+  --green-3: #b7eb8f;
+  --green-4: #95de64;
+  --green-5: #73d13d;
+  --green-6: #52c41a;
+  --green-7: #389e0d;
+  --green-8: #237804;
+  --green-9: #135200;
+  --green-10: #092b00;
+
+  /* Gold / Calendula Gold (Warning) */
+  --gold-1: #fffbe6;
+  --gold-2: #fff1b8;
+  --gold-3: #ffe58f;
+  --gold-4: #ffd666;
+  --gold-5: #ffc53d;
+  --gold-6: #faad14;
+  --gold-7: #d48806;
+  --gold-8: #ad6800;
+  --gold-9: #874d00;
+  --gold-10: #613400;
+
+  /* Red / Dust Red (Error) */
+  --red-1: #fff1f0;
+  --red-2: #ffccc7;
+  --red-3: #ffa39e;
+  --red-4: #ff7875;
+  --red-5: #ff4d4f;
+  --red-6: #f5222d;
+  --red-7: #cf1322;
+  --red-8: #a8071a;
+  --red-9: #820014;
+  --red-10: #5c0011;
+
+  /* Orange */
+  --orange-1: #fff7e6;
+  --orange-2: #ffe7ba;
+  --orange-3: #ffd591;
+  --orange-4: #ffc069;
+  --orange-5: #ffa940;
+  --orange-6: #fa8c16;
+  --orange-7: #d46b08;
+  --orange-8: #ad4e00;
+  --orange-9: #873800;
+  --orange-10: #612500;
+
+  /* Volcano */
+  --volcano-1: #fff2e8;
+  --volcano-2: #ffd8bf;
+  --volcano-3: #ffbb96;
+  --volcano-4: #ff9c6e;
+  --volcano-5: #ff7a45;
+  --volcano-6: #fa541c;
+  --volcano-7: #d4380d;
+  --volcano-8: #ad2102;
+  --volcano-9: #871400;
+  --volcano-10: #610b00;
+
+  /* Purple */
+  --purple-1: #f9f0ff;
+  --purple-2: #efdbff;
+  --purple-3: #d3adf7;
+  --purple-4: #b37feb;
+  --purple-5: #9254de;
+  --purple-6: #722ed1;
+  --purple-7: #531dab;
+  --purple-8: #391085;
+  --purple-9: #22075e;
+  --purple-10: #120338;
+
+  /* Cyan */
+  --cyan-1: #e6fffb;
+  --cyan-2: #b5f5ec;
+  --cyan-3: #87e8de;
+  --cyan-4: #5cdbd3;
+  --cyan-5: #36cfc9;
+  --cyan-6: #13c2c2;
+  --cyan-7: #08979c;
+  --cyan-8: #006d75;
+  --cyan-9: #00474f;
+  --cyan-10: #002329;
+
+  /* Geekblue */
+  --geekblue-1: #f0f5ff;
+  --geekblue-2: #d6e4ff;
+  --geekblue-3: #adc6ff;
+  --geekblue-4: #85a5ff;
+  --geekblue-5: #597ef7;
+  --geekblue-6: #2f54eb;
+  --geekblue-7: #1d39c4;
+  --geekblue-8: #10239e;
+  --geekblue-9: #061178;
+  --geekblue-10: #030852;
+
+  /* Magenta / Pink */
+  --magenta-1: #fff0f6;
+  --magenta-2: #ffd6e7;
+  --magenta-3: #ffadd2;
+  --magenta-4: #ff85c2;
+  --magenta-5: #f759ab;
+  --magenta-6: #eb2f96;
+  --magenta-7: #c41d7f;
+  --magenta-8: #9e1068;
+  --magenta-9: #780650;
+  --magenta-10: #520339;
+
+  /* Lime */
+  --lime-1: #fcffe6;
+  --lime-2: #f4ffb8;
+  --lime-3: #eaff8f;
+  --lime-4: #d3f261;
+  --lime-5: #bae637;
+  --lime-6: #a0d911;
+  --lime-7: #7cb305;
+  --lime-8: #5b8c00;
+  --lime-9: #3f6600;
+  --lime-10: #254000;
+
+  /* Yellow */
+  --yellow-1: #feffe6;
+  --yellow-2: #ffffb8;
+  --yellow-3: #fffb8f;
+  --yellow-4: #fff566;
+  --yellow-5: #ffec3d;
+  --yellow-6: #fadb14;
+  --yellow-7: #d4b106;
+  --yellow-8: #ad8b00;
+  --yellow-9: #876800;
+  --yellow-10: #614700;
+
+  /* ============================================================
+     SEMANTIC COLOR TOKENS
+  ============================================================ */
+
+  /* Primary */
+  --color-primary: var(--blue-6);
+  --color-primary-hover: var(--blue-5);
+  --color-primary-active: var(--blue-7);
+  --color-primary-bg: var(--blue-1);
+  --color-primary-bg-hover: var(--blue-2);
+  --color-primary-border: var(--blue-3);
+  --color-primary-border-hover: var(--blue-4);
+  --color-primary-text: var(--blue-6);
+  --color-primary-text-hover: var(--blue-5);
+
+  /* Success */
+  --color-success: var(--green-6);
+  --color-success-hover: var(--green-5);
+  --color-success-active: var(--green-7);
+  --color-success-bg: var(--green-1);
+  --color-success-border: var(--green-3);
+  --color-success-text: var(--green-6);
+
+  /* Warning */
+  --color-warning: var(--gold-6);
+  --color-warning-hover: var(--gold-5);
+  --color-warning-active: var(--gold-7);
+  --color-warning-bg: var(--gold-1);
+  --color-warning-border: var(--gold-3);
+  --color-warning-text: var(--gold-6);
+
+  /* Error / Danger */
+  --color-error: #ff4d4f;
+  --color-error-hover: var(--red-4);
+  --color-error-active: var(--red-6);
+  --color-error-bg: var(--red-1);
+  --color-error-border: var(--red-3);
+  --color-error-text: #ff4d4f;
+
+  /* Info */
+  --color-info: var(--blue-6);
+
+  /* Link */
+  --color-link: var(--blue-6);
+  --color-link-hover: var(--blue-5);
+  --color-link-active: var(--blue-7);
+
+  /* ============================================================
+     NEUTRAL COLORS (Light Mode)
+  ============================================================ */
+
+  /* Text
+     Exact hex+alpha values from Ant Design spec (WCAG AAA ≥7:1 on white)
+     Heading / Primary:  #000000E0 = rgba(0,0,0,0.88)
+     Secondary:          #000000A6 = rgba(0,0,0,0.65)
+     Disabled:           #00000040 = rgba(0,0,0,0.25)                       */
+  --color-text: #000000e0;           /* rgba(0,0,0,0.88) — primary text */
+  --color-text-secondary: #000000a6; /* rgba(0,0,0,0.65) — secondary  */
+  --color-text-tertiary: rgba(0, 0, 0, 0.45);
+  --color-text-quaternary: rgba(0, 0, 0, 0.25);
+  --color-text-disabled: #00000040;  /* rgba(0,0,0,0.25) — disabled   */
+  --color-text-heading: #000000e0;   /* same as primary text           */
+  --color-text-label: #000000e0;
+  --color-text-description: rgba(0, 0, 0, 0.45);
+  --color-text-placeholder: rgba(0, 0, 0, 0.25);
+
+  /* Fills (surfaces, hover states) */
+  --color-fill: rgba(0, 0, 0, 0.15);
+  --color-fill-secondary: rgba(0, 0, 0, 0.06);
+  --color-fill-tertiary: rgba(0, 0, 0, 0.04);
+  --color-fill-quaternary: rgba(0, 0, 0, 0.02);
+  --color-fill-content: rgba(0, 0, 0, 0.06);
+  --color-fill-content-hover: rgba(0, 0, 0, 0.15);
+  --color-fill-alter: rgba(0, 0, 0, 0.02);
+
+  /* Backgrounds */
+  --color-bg-base: #ffffff;
+  --color-bg-container: #ffffff;
+  --color-bg-elevated: #ffffff;
+  --color-bg-layout: #f5f5f5;
+  --color-bg-spotlight: rgba(0, 0, 0, 0.85);
+  --color-bg-mask: rgba(0, 0, 0, 0.45);
+
+  /* Borders */
+  --color-border: #d9d9d9;
+  --color-border-secondary: #f0f0f0;
+  --color-border-disabled: #d9d9d9;
+  --color-split: rgba(5, 5, 5, 0.06);
+
+  /* ============================================================
+     TYPOGRAPHY
+  ============================================================ */
+
+  /* Font Families */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  --font-family-code: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+
+  /* Font Sizes */
+  --font-size-sm: 12px;
+  --font-size: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-h5: 16px;
+  --font-size-h4: 20px;
+  --font-size-h3: 24px;
+  --font-size-h2: 30px;
+  --font-size-h1: 38px;
+
+  /* Line Heights */
+  --line-height-sm: 1.667;   /* (12+8)/12 */
+  --line-height: 1.571;      /* (14+8)/14 */
+  --line-height-lg: 1.5;     /* (16+8)/16 */
+  --line-height-xl: 1.4;     /* (20+8)/20 */
+  --line-height-h5: 1.5;
+  --line-height-h4: 1.4;
+  --line-height-h3: 1.333;   /* (24+8)/24 */
+  --line-height-h2: 1.267;   /* (30+8)/30 */
+  --line-height-h1: 1.211;   /* (38+8)/38 */
+
+  /* Font Weights
+     regular=400 (body/UI), medium=500 (emphasis), semibold=600 (EN headings) */
+  --font-weight: 400;
+  --font-weight-medium: 500;
+  --font-weight-strong: 600;
+
+  /* Tabular numbers — use on data columns for vertical alignment */
+  --font-variant-numeric: tabular-nums;
+
+  /* Semantic Type Roles */
+  --text-body: var(--font-size) / var(--line-height) var(--font-family);
+  --text-body-sm: var(--font-size-sm) / var(--line-height-sm) var(--font-family);
+  --text-body-lg: var(--font-size-lg) / var(--line-height-lg) var(--font-family);
+  --text-code: var(--font-size) / var(--line-height) var(--font-family-code);
+
+  /* ============================================================
+     SPACING (4px base unit)
+  ============================================================ */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+
+  /* Semantic spacing aliases */
+  --padding-xs: 8px;
+  --padding-sm: 12px;
+  --padding-md: 16px;
+  --padding-lg: 24px;
+  --padding-xl: 32px;
+
+  --margin-xs: 8px;
+  --margin-sm: 12px;
+  --margin-md: 16px;
+  --margin-lg: 24px;
+  --margin-xl: 32px;
+  --margin-xxl: 48px;
+
+  /* ============================================================
+     CONTROL HEIGHTS
+  ============================================================ */
+
+  --control-height-sm: 24px;
+  --control-height: 32px;
+  --control-height-lg: 40px;
+
+  /* ============================================================
+     BORDER RADIUS
+  ============================================================ */
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --radius-outer: 4px;
+  --radius-pill: 9999px;
+
+  /* ============================================================
+     SHADOWS / ELEVATION
+  ============================================================ */
+
+  /* Level 1 — Cards, subtle surfaces */
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.03),
+              0 1px 6px -1px rgba(0,0,0,0.02),
+              0 2px 4px rgba(0,0,0,0.02);
+
+  /* Level 2 — Dropdowns, menus, popovers */
+  --shadow-2: 0 3px 6px -4px rgba(0,0,0,0.12),
+              0 6px 16px rgba(0,0,0,0.08),
+              0 9px 28px 8px rgba(0,0,0,0.05);
+
+  /* Level 3 — Modals, drawers */
+  --shadow-3: 0 6px 16px -8px rgba(0,0,0,0.32),
+              0 9px 28px rgba(0,0,0,0.2),
+              0 12px 48px 16px rgba(0,0,0,0.12);
+
+  /* ============================================================
+     BORDERS
+  ============================================================ */
+
+  --border-width: 1px;
+  --border-style: solid;
+  --border: 1px solid var(--color-border);
+  --border-secondary: 1px solid var(--color-border-secondary);
+
+  /* ============================================================
+     MOTION / ANIMATION
+  ============================================================ */
+
+  --motion-duration-fast: 0.1s;
+  --motion-duration-mid: 0.2s;
+  --motion-duration-slow: 0.3s;
+
+  --motion-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --motion-ease-out-circ: cubic-bezier(0.08, 0.82, 0.17, 1);
+  --motion-ease-in-out-circ: cubic-bezier(0.78, 0.14, 0.15, 0.86);
+  --motion-ease-out-back: cubic-bezier(0.12, 0.4, 0.29, 1.46);
+  --motion-ease-in-back: cubic-bezier(0.71, -0.46, 0.88, 0.6);
+  --motion-ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+  --motion-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Standard button transition */
+  --transition-base: all var(--motion-duration-mid) var(--motion-ease-in-out);
+
+  /* ============================================================
+     FOCUS STYLE
+  ============================================================ */
+
+  --focus-shadow: 0 0 0 2px rgba(22, 119, 255, 0.2);
+  --focus-shadow-error: 0 0 0 2px rgba(255, 77, 79, 0.2);
+  --focus-shadow-warning: 0 0 0 2px rgba(250, 173, 20, 0.2);
+  --focus-shadow-success: 0 0 0 2px rgba(82, 196, 26, 0.2);
+
+  /* ============================================================
+     Z-INDEX
+  ============================================================ */
+
+  --z-base: 0;
+  --z-popup-base: 1000;
+  --z-tooltip: 1070;
+  --z-modal: 1000;
+  --z-modal-mask: 999;
+  --z-notification: 1010;
+  --z-message: 1010;
+}
+
+/* ============================================================
+   DARK MODE OVERRIDES
+============================================================ */
+
+[data-theme="dark"],
+.ant-dark,
+.dark {
+  /* Dark mode text — spec values:
+     Primary/Heading: #FFFFFFD9 = rgba(255,255,255,0.85)
+     Secondary:       #FFFFFFA6 = rgba(255,255,255,0.65)
+     Disabled:        #FFFFFF40 = rgba(255,255,255,0.25)                  */
+  --color-text: #ffffffd9;
+  --color-text-secondary: #ffffffa6;
+  --color-text-tertiary: rgba(255, 255, 255, 0.45);
+  --color-text-quaternary: rgba(255, 255, 255, 0.25);
+  --color-text-disabled: #ffffff40;
+  --color-text-heading: #ffffffd9;
+
+  --color-fill: rgba(255, 255, 255, 0.18);
+  --color-fill-secondary: rgba(255, 255, 255, 0.12);
+  --color-fill-tertiary: rgba(255, 255, 255, 0.08);
+  --color-fill-quaternary: rgba(255, 255, 255, 0.04);
+
+  --color-bg-base: #000000;
+  --color-bg-container: #141414;
+  --color-bg-elevated: #1f1f1f;
+  --color-bg-layout: #000000;
+  --color-bg-spotlight: rgba(255, 255, 255, 0.85);
+
+  /* Dark borders: spec values #424242 (border), #FDFDFD1F (split) */
+  --color-border: #424242;
+  --color-border-secondary: rgba(253, 253, 253, 0.12);
+  --color-split: #fdfdfd1f;
+
+  --focus-shadow: 0 0 0 2px rgba(22, 119, 255, 0.4);
+}
+
+/* ============================================================
+   SEMANTIC HTML ELEMENT DEFAULTS
+============================================================ */
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg-layout);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-h1);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-text-heading);
+  margin-bottom: 0.5em;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-text-heading);
+  margin-bottom: 0.5em;
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-text-heading);
+  margin-bottom: 0.5em;
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-text-heading);
+  margin-bottom: 0.5em;
+}
+
+h5 {
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-text-heading);
+  margin-bottom: 0.5em;
+}
+
+p {
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  margin-bottom: 1em;
+}
+
+small, .text-sm {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+
+code, pre, kbd, samp {
+  font-family: var(--font-family-code);
+  font-size: 0.9em;
+  background: var(--color-fill-secondary);
+  padding: 0.1em 0.4em;
+  border-radius: var(--radius-xs);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color var(--motion-duration-fast) var(--motion-ease-out);
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}

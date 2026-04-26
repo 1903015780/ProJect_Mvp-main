@@ -1,0 +1,22 @@
+rule:
+  id: A09
+  name: indicator_code_in_catalog
+  layer: A
+  severity: ERROR
+  check: sql
+  sql: |
+    SELECT point_id, indicator_code FROM std_point_catalog p
+    WHERE indicator_code IS NOT NULL
+      AND NOT EXISTS (SELECT 1 FROM cfg_indicator i WHERE i.indicator_code = p.indicator_code)
+
+positive:   # cfg_indicator 里没有 'NOT-EXISTS'
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       indicator_code: 'NOT-EXISTS', batch_id: RUN-TEST}
+
+negative:   # 种子已插 JS-DG-TRD-001
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       indicator_code: 'JS-DG-TRD-001', batch_id: RUN-TEST}

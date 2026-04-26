@@ -1,0 +1,30 @@
+rule:
+  id: A07
+  name: uniqueness_family
+  layer: A
+  severity: ERROR
+  check: uniqueness_family
+  target: std_point_catalog
+  rules:
+    - {column: point_id, mode: strict}
+    - {column: rt_point_id, mode: not_null}
+
+# positive：两条 rt_point_id 相同（point_id 主键不能重复，所以用 rt_point_id 冲突）
+positive:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T1,
+       md_entity_type: S, md_code: '30000241',
+       rt_point_id: 'RT_DUP', batch_id: RUN-TEST}
+    - {point_id: PT-T2, station_code: SPICJSCZ003, point_name_std: T2,
+       md_entity_type: S, md_code: '30000241',
+       rt_point_id: 'RT_DUP', batch_id: RUN-TEST}
+
+# negative：两条 rt_point_id 互不相同；point_id 自然唯一
+negative:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T1,
+       md_entity_type: S, md_code: '30000241',
+       rt_point_id: 'RT001', batch_id: RUN-TEST}
+    - {point_id: PT-T2, station_code: SPICJSCZ003, point_name_std: T2,
+       md_entity_type: S, md_code: '30000241',
+       rt_point_id: 'RT002', batch_id: RUN-TEST}

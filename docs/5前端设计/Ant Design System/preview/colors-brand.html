@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-family); background: #fff; padding: 16px; }
+  .row { display: flex; gap: 2px; margin-bottom: 4px; }
+  .swatch { flex: 1; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; cursor: default; transition: transform 0.1s; }
+  .swatch:hover { transform: scaleY(1.15); z-index: 1; }
+  .label { font-size: 11px; color: #666; margin-bottom: 6px; font-weight: 600; letter-spacing: 0.02em; }
+  .group { margin-bottom: 12px; }
+  .num { font-size: 9px; opacity: 0.7; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="group">
+  <div class="label">Blue (Primary)</div>
+  <div class="row">
+    <div class="swatch" style="background:var(--blue-1);color:#1677ff"><div><div>1</div></div></div>
+    <div class="swatch" style="background:var(--blue-2);color:#1677ff"><div>2</div></div>
+    <div class="swatch" style="background:var(--blue-3);color:#1677ff"><div>3</div></div>
+    <div class="swatch" style="background:var(--blue-4);color:#fff"><div>4</div></div>
+    <div class="swatch" style="background:var(--blue-5);color:#fff"><div>5</div></div>
+    <div class="swatch" style="background:var(--blue-6);color:#fff"><div>6 ★</div></div>
+    <div class="swatch" style="background:var(--blue-7);color:#fff"><div>7</div></div>
+    <div class="swatch" style="background:var(--blue-8);color:#fff"><div>8</div></div>
+    <div class="swatch" style="background:var(--blue-9);color:#fff"><div>9</div></div>
+    <div class="swatch" style="background:var(--blue-10);color:#fff"><div>10</div></div>
+  </div>
+</div>
+<div class="group">
+  <div class="label">Green (Success)</div>
+  <div class="row">
+    <div class="swatch" style="background:var(--green-1);color:#52c41a"></div>
+    <div class="swatch" style="background:var(--green-2);color:#52c41a"></div>
+    <div class="swatch" style="background:var(--green-3)"></div>
+    <div class="swatch" style="background:var(--green-4)"></div>
+    <div class="swatch" style="background:var(--green-5);color:#fff"></div>
+    <div class="swatch" style="background:var(--green-6);color:#fff">6 ★</div>
+    <div class="swatch" style="background:var(--green-7);color:#fff"></div>
+    <div class="swatch" style="background:var(--green-8);color:#fff"></div>
+    <div class="swatch" style="background:var(--green-9);color:#fff"></div>
+    <div class="swatch" style="background:var(--green-10);color:#fff"></div>
+  </div>
+</div>
+<div class="group">
+  <div class="label">Gold (Warning)</div>
+  <div class="row">
+    <div class="swatch" style="background:var(--gold-1)"></div>
+    <div class="swatch" style="background:var(--gold-2)"></div>
+    <div class="swatch" style="background:var(--gold-3)"></div>
+    <div class="swatch" style="background:var(--gold-4)"></div>
+    <div class="swatch" style="background:var(--gold-5)"></div>
+    <div class="swatch" style="background:var(--gold-6)">6 ★</div>
+    <div class="swatch" style="background:var(--gold-7);color:#fff"></div>
+    <div class="swatch" style="background:var(--gold-8);color:#fff"></div>
+    <div class="swatch" style="background:var(--gold-9);color:#fff"></div>
+    <div class="swatch" style="background:var(--gold-10);color:#fff"></div>
+  </div>
+</div>
+<div class="group">
+  <div class="label">Red (Error)</div>
+  <div class="row">
+    <div class="swatch" style="background:var(--red-1)"></div>
+    <div class="swatch" style="background:var(--red-2)"></div>
+    <div class="swatch" style="background:var(--red-3)"></div>
+    <div class="swatch" style="background:var(--red-4)"></div>
+    <div class="swatch" style="background:var(--red-5);color:#fff">5 ★</div>
+    <div class="swatch" style="background:var(--red-6);color:#fff">6</div>
+    <div class="swatch" style="background:var(--red-7);color:#fff"></div>
+    <div class="swatch" style="background:var(--red-8);color:#fff"></div>
+    <div class="swatch" style="background:var(--red-9);color:#fff"></div>
+    <div class="swatch" style="background:var(--red-10);color:#fff"></div>
+  </div>
+</div>
+</body>
+</html>

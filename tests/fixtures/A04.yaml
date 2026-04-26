@@ -1,0 +1,22 @@
+rule:
+  id: A04
+  name: rt_point_id_string_discipline
+  layer: A
+  severity: ERROR
+  check: regex
+  target: std_point_catalog
+  column: rt_point_id
+  pattern: '^[0-9A-Za-z_-]+$'
+  reject_pattern: '[eE]\+|\.0$'
+
+positive:   # 科学计数法 float 污染
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       rt_point_id: '1.23e+17', batch_id: RUN-TEST}
+
+negative:   # 合法的字符串原值
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       rt_point_id: '122723132795914622', batch_id: RUN-TEST}

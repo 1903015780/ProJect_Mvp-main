@@ -1,0 +1,19 @@
+rule:
+  id: A02
+  name: md_entity_type_enum
+  layer: A
+  severity: ERROR
+  check: value_in_dict
+  target: std_point_catalog
+  column: md_entity_type
+  dict_type: ENTITY_TYPE
+
+positive:   # md_entity_type=ZZZ 不在 dict_code.ENTITY_TYPE
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: ZZZ, md_code: '30000241', batch_id: RUN-TEST}
+
+negative:   # S 是合法的 ENTITY_TYPE
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241', batch_id: RUN-TEST}

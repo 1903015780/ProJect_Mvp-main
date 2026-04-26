@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ant Design — Admin UI Kit</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-family); font-size: 14px; color: var(--color-text); background: var(--color-bg-layout); height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+
+/* ── Layout ── */
+.app { display: flex; flex: 1; overflow: hidden; }
+.sider { width: 200px; background: #001529; display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.2s; }
+.sider.collapsed { width: 48px; }
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* ── Sider ── */
+.sider-logo { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; }
+.logo-mark { width: 28px; height: 28px; background: #1677ff; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.logo-text { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; opacity: 1; transition: opacity 0.15s; }
+.sider.collapsed .logo-text { opacity: 0; pointer-events: none; }
+.sider.collapsed .menu-label { opacity: 0; }
+
+.menu { flex: 1; padding: 8px 0; overflow-y: auto; overflow-x: hidden; }
+.menu::-webkit-scrollbar { width: 0; }
+.menu-group { font-size: 11px; color: rgba(255,255,255,0.3); padding: 10px 16px 3px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.menu-item { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; color: rgba(255,255,255,0.65); cursor: pointer; transition: all 0.15s; white-space: nowrap; overflow: hidden; user-select: none; }
+.menu-item:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.menu-item.active { background: #1677ff; color: #fff; }
+.menu-item svg { flex-shrink: 0; }
+.menu-label { white-space: nowrap; transition: opacity 0.15s; }
+.sider.collapsed .menu-label { opacity: 0; }
+
+.sider-collapse { height: 40px; display: flex; align-items: center; justify-content: flex-end; padding: 0 14px; border-top: 1px solid rgba(255,255,255,0.06); cursor: pointer; color: rgba(255,255,255,0.45); flex-shrink: 0; }
+.sider-collapse:hover { color: #fff; }
+.sider.collapsed .sider-collapse { justify-content: center; padding: 0; }
+
+/* ── Header ── */
+.header { height: 48px; background: #fff; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; flex-shrink: 0; gap: 12px; }
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(0,0,0,0.45); }
+.breadcrumb .sep { color: #d9d9d9; }
+.breadcrumb .cur { color: rgba(0,0,0,0.88); }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.header-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgba(0,0,0,0.65); transition: background 0.15s; }
+.header-icon:hover { background: rgba(0,0,0,0.06); color: rgba(0,0,0,0.88); }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: #1677ff; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+/* ── Tabs ── */
+.tabs-bar { background: #fff; border-bottom: 1px solid #f0f0f0; padding: 0 20px; display: flex; gap: 0; flex-shrink: 0; }
+.tab-item { height: 38px; padding: 0 14px; font-size: 13px; color: rgba(0,0,0,0.65); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; display: flex; align-items: center; transition: all 0.15s; }
+.tab-item:hover { color: #1677ff; }
+.tab-item.active { color: #1677ff; border-bottom-color: #1677ff; font-weight: 500; }
+
+/* ── Content ── */
+.content { flex: 1; overflow-y: auto; padding: 20px; }
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── Shared components ── */
+.page-title { font-size: 20px; font-weight: 600; color: rgba(0,0,0,0.88); margin-bottom: 16px; }
+.section-title { font-size: 14px; font-weight: 600; color: rgba(0,0,0,0.88); margin-bottom: 12px; }
+
+.card { background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.03),0 1px 6px -1px rgba(0,0,0,0.02),0 2px 4px rgba(0,0,0,0.02); padding: 16px 20px; }
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.card-title { font-size: 14px; font-weight: 600; color: rgba(0,0,0,0.88); }
+.card-extra { font-size: 13px; color: #1677ff; cursor: pointer; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+/* ── Stat Cards ── */
+.stat-card { background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.03),0 1px 6px -1px rgba(0,0,0,0.02),0 2px 4px rgba(0,0,0,0.02); padding: 16px 20px; }
+.stat-label { font-size: 13px; color: rgba(0,0,0,0.45); margin-bottom: 6px; }
+.stat-value { font-size: 28px; font-weight: 600; color: rgba(0,0,0,0.88); line-height: 1.2; }
+.stat-footer { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: rgba(0,0,0,0.45); }
+.trend-up { color: #52c41a; }
+.trend-down { color: #ff4d4f; }
+
+/* ── Table ── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead tr { border-bottom: 1px solid #f0f0f0; }
+th { padding: 10px 12px; text-align: left; font-weight: 600; color: rgba(0,0,0,0.88); background: #fafafa; white-space: nowrap; }
+td { padding: 10px 12px; color: rgba(0,0,0,0.88); border-bottom: 1px solid #f0f0f0; }
+tr:hover td { background: #fafafa; }
+.tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 4px; font-size: 11px; border: 1px solid; font-weight: 500; }
+.tag-blue { background: #e6f4ff; color: #1677ff; border-color: #91caff; }
+.tag-green { background: #f6ffed; color: #52c41a; border-color: #b7eb8f; }
+.tag-red { background: #fff1f0; color: #f5222d; border-color: #ffa39e; }
+.tag-gold { background: #fffbe6; color: #d48806; border-color: #ffe58f; }
+.tag-default { background: rgba(0,0,0,0.02); color: rgba(0,0,0,0.65); border-color: #d9d9d9; }
+
+/* ── Pagination ── */
+.pagination { display: flex; align-items: center; gap: 4px; margin-top: 14px; justify-content: flex-end; }
+.page-btn { min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid #d9d9d9; border-radius: 6px; background: #fff; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: rgba(0,0,0,0.88); transition: all 0.15s; }
+.page-btn:hover { border-color: #1677ff; color: #1677ff; }
+.page-btn.active { background: #1677ff; border-color: #1677ff; color: #fff; }
+.page-info { font-size: 12px; color: rgba(0,0,0,0.45); margin-right: 6px; }
+
+/* ── Form ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+.form-item { display: flex; flex-direction: column; gap: 5px; }
+.form-item.full { grid-column: 1 / -1; }
+.form-label { font-size: 13px; color: rgba(0,0,0,0.88); font-weight: 500; }
+.form-label.required::before { content: '* '; color: #ff4d4f; }
+.form-input { height: 32px; padding: 0 11px; border: 1px solid #d9d9d9; border-radius: 6px; font-size: 13px; font-family: inherit; color: rgba(0,0,0,0.88); outline: none; transition: all 0.2s; background: #fff; }
+.form-input:focus { border-color: #1677ff; box-shadow: 0 0 0 2px rgba(22,119,255,0.2); }
+.form-input::placeholder { color: rgba(0,0,0,0.25); }
+.form-select { height: 32px; padding: 0 11px; border: 1px solid #d9d9d9; border-radius: 6px; font-size: 13px; font-family: inherit; color: rgba(0,0,0,0.88); outline: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E") no-repeat right 10px center; appearance: none; cursor: pointer; }
+.form-select:focus { border-color: #1677ff; box-shadow: 0 0 0 2px rgba(22,119,255,0.2); }
+textarea.form-input { height: 72px; padding: 6px 11px; resize: vertical; }
+.form-hint { font-size: 12px; color: rgba(0,0,0,0.45); }
+.form-error-msg { font-size: 12px; color: #ff4d4f; }
+.form-input.error { border-color: #ff4d4f; }
+.form-input.error:focus { box-shadow: 0 0 0 2px rgba(255,77,79,0.2); }
+
+/* ── Buttons ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 6px; font-size: 13px; font-weight: 400; cursor: pointer; transition: all 0.2s; white-space: nowrap; border: 1px solid transparent; user-select: none; font-family: inherit; }
+.btn-md { height: 32px; padding: 0 15px; }
+.btn-sm { height: 24px; padding: 0 8px; font-size: 12px; border-radius: 4px; }
+.btn-primary { background: #1677ff; color: #fff; border-color: #1677ff; }
+.btn-primary:hover { background: #4096ff; border-color: #4096ff; }
+.btn-default { background: #fff; color: rgba(0,0,0,0.88); border-color: #d9d9d9; }
+.btn-default:hover { color: #1677ff; border-color: #1677ff; }
+.btn-danger { background: #ff4d4f; color: #fff; border-color: #ff4d4f; }
+.btn-danger:hover { background: #ff7875; border-color: #ff7875; }
+.btn-text { background: transparent; color: #1677ff; border-color: transparent; padding: 0; height: auto; }
+.btn-text:hover { color: #4096ff; }
+.btn-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* ── Switch ── */
+.switch { width: 40px; height: 22px; background: rgba(0,0,0,0.25); border-radius: 11px; position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
+.switch.on { background: #1677ff; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: #fff; border-radius: 50%; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.switch.on::after { transform: translateX(18px); }
+
+/* ── Radio / Checkbox ── */
+.radio-group, .check-group { display: flex; gap: 16px; align-items: center; }
+.radio-item, .check-item { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; color: rgba(0,0,0,0.88); user-select: none; }
+.radio-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #d9d9d9; display: flex; align-items: center; justify-content: center; background: #fff; flex-shrink: 0; }
+.radio-dot.checked { border-color: #1677ff; }
+.radio-dot.checked::after { content: ''; width: 8px; height: 8px; background: #1677ff; border-radius: 50%; }
+.check-box { width: 16px; height: 16px; border-radius: 3px; border: 1px solid #d9d9d9; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.check-box.checked { border-color: #1677ff; background: #1677ff; }
+.check-box.checked::after { content: '✓'; font-size: 10px; color: #fff; line-height: 1; }
+
+/* ── Alert inline ── */
+.alert { display: flex; align-items: flex-start; gap: 8px; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 10px; }
+.alert-info { background: #e6f4ff; border: 1px solid #91caff; color: #0958d9; }
+
+/* ── Progress bar ── */
+.progress { background: #f0f0f0; border-radius: 100px; overflow: hidden; height: 8px; }
+.progress-bar { height: 100%; border-radius: 100px; background: #1677ff; transition: width 0.3s; }
+
+/* ── Chart placeholder ── */
+.chart-ph { width: 100%; height: 140px; background: repeating-linear-gradient(to right, #f5f5f5 0px, #f5f5f5 1px, transparent 1px, transparent 40px), repeating-linear-gradient(to top, #f5f5f5 0px, #f5f5f5 1px, transparent 1px, transparent 28px); position: relative; display: flex; align-items: flex-end; gap: 6px; padding: 0 4px 0; overflow: hidden; }
+.bar { background: linear-gradient(to top, #1677ff, #69b1ff); border-radius: 3px 3px 0 0; flex: 1; transition: opacity 0.15s; }
+.bar:hover { opacity: 0.8; }
+
+/* ── Divider ── */
+.divider { height: 1px; background: #f0f0f0; margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Sider -->
+  <div class="sider" id="sider">
+    <div class="sider-logo">
+      <div class="logo-mark">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1.5L1.5 13h13L8 1.5z" fill="white" opacity="0.9"/>
+          <path d="M8 5L5 10.5h6L8 5z" fill="#1677ff"/>
+        </svg>
+      </div>
+      <div class="logo-text">Ant Admin</div>
+    </div>
+    <div class="menu">
+      <div class="menu-group">Dashboard</div>
+      <div class="menu-item active" data-screen="dashboard">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+        <span class="menu-label">Overview</span>
+      </div>
+      <div class="menu-item" data-screen="analytics">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><polyline points="1,11 5,7 8,9 11,5 15,3"/><rect x="1" y="1" width="14" height="13" rx="1" stroke-width="1"/></svg>
+        <span class="menu-label">Analytics</span>
+      </div>
+      <div class="menu-group">Management</div>
+      <div class="menu-item" data-screen="users">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+        <span class="menu-label">Users</span>
+      </div>
+      <div class="menu-item" data-screen="content">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M2 6h12M6 6v8"/></svg>
+        <span class="menu-label">Content</span>
+      </div>
+      <div class="menu-group">System</div>
+      <div class="menu-item" data-screen="settings">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.1 3.1l1.4 1.4M11.5 11.5l1.4 1.4M11.5 4.5l1.4-1.4M3.1 12.9l1.4-1.4"/></svg>
+        <span class="menu-label">Settings</span>
+      </div>
+    </div>
+    <div class="sider-collapse" onclick="toggleSider()">
+      <svg id="collapse-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 14 14"><path d="M9 2L4 7l5 5"/></svg>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="header">
+      <div class="breadcrumb" id="breadcrumb">
+        <span>Home</span><span class="sep">/</span><span class="cur">Overview</span>
+      </div>
+      <div class="header-right">
+        <div class="header-icon">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><path d="M8 1a5 5 0 015 5c0 3.5 1 4.5 1 5H2c0-.5 1-1.5 1-5a5 5 0 015-5z"/><path d="M6.5 13a1.5 1.5 0 003 0"/></svg>
+        </div>
+        <div class="header-icon" style="position:relative">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l3 3"/></svg>
+        </div>
+        <div class="avatar">A</div>
+        <span style="font-size:13px;color:rgba(0,0,0,0.88)">Admin</span>
+      </div>
+    </div>
+
+    <!-- Tabs for some screens -->
+    <div class="tabs-bar" id="tabs-bar" style="display:none">
+      <div class="tab-item active" data-tab="0">Overview</div>
+      <div class="tab-item" data-tab="1">Details</div>
+      <div class="tab-item" data-tab="2">Logs</div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD SCREEN -->
+      <div class="screen active" id="screen-dashboard">
+        <div class="page-title">Overview</div>
+        <div class="grid-4" style="margin-bottom:14px">
+          <div class="stat-card">
+            <div class="stat-label">Total Users</div>
+            <div class="stat-value">128,430</div>
+            <div class="stat-footer"><span class="trend-up">↑ 12.5%</span><span>vs last month</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Revenue</div>
+            <div class="stat-value" style="color:#1677ff">¥89.2K</div>
+            <div class="stat-footer"><span class="trend-down">↓ 3.1%</span><span>vs last month</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active Sessions</div>
+            <div class="stat-value">3,421</div>
+            <div class="stat-footer"><span class="trend-up">↑ 8.0%</span><span>today</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Resolved Tickets</div>
+            <div class="stat-value">94<span style="font-size:16px;color:rgba(0,0,0,0.45)">%</span></div>
+            <div class="stat-footer"><span class="trend-up">↑ 2.0%</span><span>this week</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Monthly Traffic</div>
+              <div class="card-extra">View all</div>
+            </div>
+            <div class="chart-ph">
+              <div class="bar" style="height:55%"></div>
+              <div class="bar" style="height:70%"></div>
+              <div class="bar" style="height:45%"></div>
+              <div class="bar" style="height:80%"></div>
+              <div class="bar" style="height:60%"></div>
+              <div class="bar" style="height:90%"></div>
+              <div class="bar" style="height:75%"></div>
+              <div class="bar" style="height:65%"></div>
+              <div class="bar" style="height:85%"></div>
+              <div class="bar" style="height:70%"></div>
+              <div class="bar" style="height:95%"></div>
+              <div class="bar" style="height:80%"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Activity</div>
+              <div class="card-extra">All →</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:flex-start;gap:10px">
+                <div style="width:28px;height:28px;border-radius:50%;background:#e6f4ff;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="14" height="14" fill="none" stroke="#1677ff" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+                </div>
+                <div style="flex:1"><div style="font-size:13px;color:rgba(0,0,0,0.88)">New user <strong>Zhang Wei</strong> registered</div><div style="font-size:11px;color:rgba(0,0,0,0.45);margin-top:2px">2 min ago</div></div>
+                <span class="tag tag-blue">New</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:10px">
+                <div style="width:28px;height:28px;border-radius:50%;background:#f6ffed;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="14" height="14" fill="none" stroke="#52c41a" stroke-width="1.5" viewBox="0 0 16 16"><polyline points="2,9 6,13 14,3"/></svg>
+                </div>
+                <div style="flex:1"><div style="font-size:13px;color:rgba(0,0,0,0.88)">Order <strong>#ORD-2847</strong> completed</div><div style="font-size:11px;color:rgba(0,0,0,0.45);margin-top:2px">15 min ago</div></div>
+                <span class="tag tag-green">Done</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:10px">
+                <div style="width:28px;height:28px;border-radius:50%;background:#fffbe6;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="14" height="14" fill="none" stroke="#d48806" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M8 5v3l2 2"/></svg>
+                </div>
+                <div style="flex:1"><div style="font-size:13px;color:rgba(0,0,0,0.88)">Scheduled maintenance window</div><div style="font-size:11px;color:rgba(0,0,0,0.45);margin-top:2px">1 hour ago</div></div>
+                <span class="tag tag-gold">Pending</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:10px">
+                <div style="width:28px;height:28px;border-radius:50%;background:#fff1f0;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="14" height="14" fill="none" stroke="#cf1322" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M8 5v3M8 11v1"/></svg>
+                </div>
+                <div style="flex:1"><div style="font-size:13px;color:rgba(0,0,0,0.88)">API error rate spike detected</div><div style="font-size:11px;color:rgba(0,0,0,0.45);margin-top:2px">3 hours ago</div></div>
+                <span class="tag tag-red">Alert</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Task Progress</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(0,0,0,0.65);margin-bottom:5px"><span>Frontend Migration</span><span>78%</span></div><div class="progress"><div class="progress-bar" style="width:78%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(0,0,0,0.65);margin-bottom:5px"><span>API v2 Rollout</span><span>45%</span></div><div class="progress"><div class="progress-bar" style="width:45%;background:#52c41a"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(0,0,0,0.65);margin-bottom:5px"><span>Design System Docs</span><span>92%</span></div><div class="progress"><div class="progress-bar" style="width:92%;background:#722ed1"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(0,0,0,0.65);margin-bottom:5px"><span>Security Audit</span><span>30%</span></div><div class="progress"><div class="progress-bar" style="width:30%;background:#faad14"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS SCREEN -->
+      <div class="screen" id="screen-analytics">
+        <div class="page-title">Analytics</div>
+        <div class="alert alert-info" style="margin-bottom:14px">Data shown for the last 30 days. <span style="color:#1677ff;cursor:pointer">Change range →</span></div>
+        <div class="grid-3" style="margin-bottom:14px">
+          <div class="stat-card"><div class="stat-label">Page Views</div><div class="stat-value">2.4M</div><div class="stat-footer"><span class="trend-up">↑ 18.2%</span></div></div>
+          <div class="stat-card"><div class="stat-label">Unique Visitors</div><div class="stat-value">340K</div><div class="stat-footer"><span class="trend-up">↑ 5.7%</span></div></div>
+          <div class="stat-card"><div class="stat-label">Bounce Rate</div><div class="stat-value">28<span style="font-size:16px;color:rgba(0,0,0,0.45)">%</span></div><div class="stat-footer"><span class="trend-down">↑ 1.2%</span><span>(higher is worse)</span></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Traffic by Channel</div></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:12px"><div style="width:80px;font-size:12px;color:rgba(0,0,0,0.65)">Organic</div><div class="progress" style="flex:1"><div class="progress-bar" style="width:62%"></div></div><div style="font-size:12px;color:rgba(0,0,0,0.65);width:36px;text-align:right">62%</div></div>
+            <div style="display:flex;align-items:center;gap:12px"><div style="width:80px;font-size:12px;color:rgba(0,0,0,0.65)">Direct</div><div class="progress" style="flex:1"><div class="progress-bar" style="width:20%;background:#722ed1"></div></div><div style="font-size:12px;color:rgba(0,0,0,0.65);width:36px;text-align:right">20%</div></div>
+            <div style="display:flex;align-items:center;gap:12px"><div style="width:80px;font-size:12px;color:rgba(0,0,0,0.65)">Referral</div><div class="progress" style="flex:1"><div class="progress-bar" style="width:12%;background:#13c2c2"></div></div><div style="font-size:12px;color:rgba(0,0,0,0.65);width:36px;text-align:right">12%</div></div>
+            <div style="display:flex;align-items:center;gap:12px"><div style="width:80px;font-size:12px;color:rgba(0,0,0,0.65)">Social</div><div class="progress" style="flex:1"><div class="progress-bar" style="width:6%;background:#fa8c16"></div></div><div style="font-size:12px;color:rgba(0,0,0,0.65);width:36px;text-align:right">6%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USERS SCREEN -->
+      <div class="screen" id="screen-users">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div class="page-title" style="margin-bottom:0">Users</div>
+          <div class="btn-row">
+            <input style="height:32px;padding:0 10px;border:1px solid #d9d9d9;border-radius:6px;font-size:13px;outline:none;width:180px" placeholder="Search users…" />
+            <button class="btn btn-md btn-primary">+ Add User</button>
+          </div>
+        </div>
+        <div class="card" style="padding:0">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><input type="checkbox" /></th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><input type="checkbox" /></td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:26px;height:26px;border-radius:50%;background:#1677ff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600">ZW</div>Zhang Wei</div></td><td style="color:rgba(0,0,0,0.65)">zhang.wei@example.com</td><td><span class="tag tag-blue">Admin</span></td><td><span class="tag tag-green">Active</span></td><td style="color:rgba(0,0,0,0.45)">2024-01-10</td><td class="btn-row"><button class="btn btn-sm btn-default">Edit</button><button class="btn btn-sm btn-text" style="color:#ff4d4f">Delete</button></td></tr>
+                <tr><td><input type="checkbox" /></td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:26px;height:26px;border-radius:50%;background:#722ed1;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600">LM</div>Li Ming</div></td><td style="color:rgba(0,0,0,0.65)">li.ming@example.com</td><td><span class="tag tag-default">Editor</span></td><td><span class="tag tag-green">Active</span></td><td style="color:rgba(0,0,0,0.45)">2024-02-03</td><td class="btn-row"><button class="btn btn-sm btn-default">Edit</button><button class="btn btn-sm btn-text" style="color:#ff4d4f">Delete</button></td></tr>
+                <tr><td><input type="checkbox" /></td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:26px;height:26px;border-radius:50%;background:#13c2c2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600">WF</div>Wang Fang</div></td><td style="color:rgba(0,0,0,0.65)">wang.fang@example.com</td><td><span class="tag tag-default">Viewer</span></td><td><span class="tag tag-gold">Inactive</span></td><td style="color:rgba(0,0,0,0.45)">2024-03-18</td><td class="btn-row"><button class="btn btn-sm btn-default">Edit</button><button class="btn btn-sm btn-text" style="color:#ff4d4f">Delete</button></td></tr>
+                <tr><td><input type="checkbox" /></td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:26px;height:26px;border-radius:50%;background:#fa541c;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600">CL</div>Chen Lei</div></td><td style="color:rgba(0,0,0,0.65)">chen.lei@example.com</td><td><span class="tag tag-blue">Admin</span></td><td><span class="tag tag-green">Active</span></td><td style="color:rgba(0,0,0,0.45)">2024-04-05</td><td class="btn-row"><button class="btn btn-sm btn-default">Edit</button><button class="btn btn-sm btn-text" style="color:#ff4d4f">Delete</button></td></tr>
+                <tr><td><input type="checkbox" /></td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:26px;height:26px;border-radius:50%;background:#52c41a;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600">YX</div>Yang Xin</div></td><td style="color:rgba(0,0,0,0.65)">yang.xin@example.com</td><td><span class="tag tag-default">Editor</span></td><td><span class="tag tag-red">Suspended</span></td><td style="color:rgba(0,0,0,0.45)">2024-05-22</td><td class="btn-row"><button class="btn btn-sm btn-default">Edit</button><button class="btn btn-sm btn-text" style="color:#ff4d4f">Delete</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f0f0">
+            <span class="page-info">Total 128 users</span>
+            <div class="pagination">
+              <button class="page-btn">‹</button>
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <span style="font-size:12px;color:rgba(0,0,0,0.45);padding:0 4px">…</span>
+              <button class="page-btn">13</button>
+              <button class="page-btn">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT SCREEN -->
+      <div class="screen" id="screen-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div class="page-title" style="margin-bottom:0">Create Content</div>
+        </div>
+        <div class="card">
+          <div class="section-title">Article Details</div>
+          <div class="form-grid">
+            <div class="form-item">
+              <label class="form-label required">Title</label>
+              <input class="form-input" placeholder="Enter article title" value="Getting Started with Ant Design" />
+            </div>
+            <div class="form-item">
+              <label class="form-label required">Category</label>
+              <select class="form-select"><option>Design System</option><option>Components</option><option>Best Practices</option></select>
+            </div>
+            <div class="form-item">
+              <label class="form-label">Author</label>
+              <input class="form-input" placeholder="Author name" value="Admin" />
+            </div>
+            <div class="form-item">
+              <label class="form-label">Publish Date</label>
+              <input class="form-input" type="text" value="2024-06-01" />
+            </div>
+            <div class="form-item full">
+              <label class="form-label required">Summary</label>
+              <textarea class="form-input" placeholder="Brief description of this article…">A comprehensive introduction to using Ant Design in your React projects.</textarea>
+            </div>
+            <div class="form-item full">
+              <label class="form-label">Tags</label>
+              <input class="form-input" placeholder="Separate tags with commas" value="antd, react, ui-library" />
+              <span class="form-hint">Add up to 5 tags to help users find this article.</span>
+            </div>
+            <div class="form-item">
+              <label class="form-label">Status</label>
+              <div class="radio-group">
+                <div class="radio-item"><div class="radio-dot checked"></div>Draft</div>
+                <div class="radio-item"><div class="radio-dot"></div>Published</div>
+                <div class="radio-item"><div class="radio-dot"></div>Archived</div>
+              </div>
+            </div>
+            <div class="form-item">
+              <label class="form-label">Options</label>
+              <div class="check-group">
+                <div class="check-item"><div class="check-box checked"></div>Allow comments</div>
+                <div class="check-item"><div class="check-box"></div>Featured</div>
+              </div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="btn-row">
+            <button class="btn btn-md btn-primary">Save Draft</button>
+            <button class="btn btn-md btn-default">Preview</button>
+            <button class="btn btn-md btn-default" style="margin-left:auto;color:#ff4d4f;border-color:#ff4d4f">Discard</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS SCREEN -->
+      <div class="screen" id="screen-settings">
+        <div class="page-title">Settings</div>
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px">Profile</div>
+              <div class="form-item" style="margin-bottom:12px">
+                <label class="form-label">Display Name</label>
+                <input class="form-input" value="Admin User" />
+              </div>
+              <div class="form-item" style="margin-bottom:12px">
+                <label class="form-label">Email</label>
+                <input class="form-input" value="admin@example.com" />
+              </div>
+              <div class="form-item" style="margin-bottom:14px">
+                <label class="form-label">Language</label>
+                <select class="form-select"><option>English</option><option>中文</option><option>日本語</option></select>
+              </div>
+              <button class="btn btn-md btn-primary">Save Changes</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px">Notifications</div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:13px;color:rgba(0,0,0,0.88)">Email Notifications</div><div style="font-size:12px;color:rgba(0,0,0,0.45)">Receive updates via email</div></div><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+                <div class="divider" style="margin:4px 0"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:13px;color:rgba(0,0,0,0.88)">Push Notifications</div><div style="font-size:12px;color:rgba(0,0,0,0.45)">Browser push alerts</div></div><div class="switch" onclick="this.classList.toggle('on')"></div></div>
+                <div class="divider" style="margin:4px 0"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:13px;color:rgba(0,0,0,0.88)">Weekly Report</div><div style="font-size:12px;color:rgba(0,0,0,0.45)">Summary digest every Monday</div></div><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+                <div class="divider" style="margin:4px 0"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:13px;color:rgba(0,0,0,0.88)">Security Alerts</div><div style="font-size:12px;color:rgba(0,0,0,0.45)">Login from new devices</div></div><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+  const screens = {
+    dashboard: { label: 'Overview', bc: ['Home', 'Dashboard', 'Overview'], tabs: false },
+    analytics: { label: 'Analytics', bc: ['Home', 'Analytics'], tabs: true },
+    users: { label: 'Users', bc: ['Home', 'Management', 'Users'], tabs: false },
+    content: { label: 'Content', bc: ['Home', 'Management', 'Content'], tabs: false },
+    settings: { label: 'Settings', bc: ['Home', 'System', 'Settings'], tabs: false },
+  };
+
+  function navigate(name) {
+    // Update menu
+    document.querySelectorAll('.menu-item').forEach(el => {
+      el.classList.toggle('active', el.dataset.screen === name);
+    });
+    // Update screens
+    document.querySelectorAll('.screen').forEach(el => {
+      el.classList.toggle('active', el.id === 'screen-' + name);
+    });
+    // Update breadcrumb
+    const cfg = screens[name];
+    const bc = document.getElementById('breadcrumb');
+    bc.innerHTML = cfg.bc.map((part, i) =>
+      i === cfg.bc.length - 1
+        ? `<span class="cur">${part}</span>`
+        : `<span>${part}</span><span class="sep">/</span>`
+    ).join('');
+    // Tabs
+    const tabsBar = document.getElementById('tabs-bar');
+    tabsBar.style.display = cfg.tabs ? 'flex' : 'none';
+
+    localStorage.setItem('antd_kit_screen', name);
+  }
+
+  document.querySelectorAll('.menu-item[data-screen]').forEach(el => {
+    el.addEventListener('click', () => navigate(el.dataset.screen));
+  });
+
+  function toggleSider() {
+    const sider = document.getElementById('sider');
+    const icon = document.getElementById('collapse-icon');
+    sider.classList.toggle('collapsed');
+    icon.style.transform = sider.classList.contains('collapsed') ? 'rotate(180deg)' : '';
+  }
+
+  // Restore screen
+  const saved = localStorage.getItem('antd_kit_screen');
+  if (saved && screens[saved]) navigate(saved);
+</script>
+</body>
+</html>

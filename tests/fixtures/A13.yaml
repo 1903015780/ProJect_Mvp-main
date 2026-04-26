@@ -1,0 +1,21 @@
+rule:
+  id: A13
+  name: mapping_status_enum
+  layer: A
+  severity: ERROR
+  check: value_in_set
+  target: std_point_catalog
+  column: mapping_status
+  values: [CONFIRMED, PENDING, UNMATCHED]
+
+positive:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       mapping_status: 'INVALID', batch_id: RUN-TEST}
+
+negative:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       mapping_status: 'CONFIRMED', batch_id: RUN-TEST}

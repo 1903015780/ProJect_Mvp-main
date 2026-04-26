@@ -1,0 +1,32 @@
+rule:
+  id: C02
+  name: pilot_stations_full_coverage
+  layer: C
+  severity: ERROR
+  check: sql
+  sql: |
+    SELECT s.station_code FROM md_station s
+    WHERE s.station_code IN ('SPICJSCZ003','SPICJSCZ012','SPICJSCZ037')
+      AND NOT EXISTS (
+        SELECT 1 FROM std_point_catalog c
+        WHERE c.station_code = s.station_code
+          AND c.indicator_code = 'JS-DG-TRD-001'
+          AND c.rt_point_id IS NOT NULL
+      )
+
+# positive：std_point_catalog 已被 conftest 清空，3 场站都缺 TRD-001 → 命中 3 行
+positive:
+  std_point_catalog: []
+
+# negative：为 3 个场站各插一条 TRD-001 点
+negative:
+  std_point_catalog:
+    - {point_id: PT-003, station_code: SPICJSCZ003, point_name_std: T1,
+       md_entity_type: S, md_code: '30000241',
+       indicator_code: 'JS-DG-TRD-001', rt_point_id: 'RT003', batch_id: RUN-TEST}
+    - {point_id: PT-012, station_code: SPICJSCZ012, point_name_std: T2,
+       md_entity_type: S, md_code: '30000232',
+       indicator_code: 'JS-DG-TRD-001', rt_point_id: 'RT012', batch_id: RUN-TEST}
+    - {point_id: PT-037, station_code: SPICJSCZ037, point_name_std: T3,
+       md_entity_type: S, md_code: '40000798',
+       indicator_code: 'JS-DG-TRD-001', rt_point_id: 'RT037', batch_id: RUN-TEST}

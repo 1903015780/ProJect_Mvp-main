@@ -1,0 +1,34 @@
+rule:
+  id: C01
+  name: xlsx_header_maps_to_catalog
+  layer: C
+  severity: ERROR
+  check: excel_header_bridge
+  source_file: placeholder.xlsx     # 会被 harness 替换为 tmp 路径
+  sheet: sheet1
+  id_column: OCCUR_TIME
+  value_columns_match_against: [indicator_code, point_name_raw]
+
+# positive：xlsx 有一列 'CUR_999' 在 catalog 里找不到
+positive:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       indicator_code: 'JS-DG-TRD-001', point_name_raw: '交易有功功率',
+       mapping_status: CONFIRMED, batch_id: RUN-TEST}
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, CUR_999]
+      rows: []
+
+# negative：xlsx 列 '交易有功功率' 命中 catalog.point_name_raw
+negative:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       indicator_code: 'JS-DG-TRD-001', point_name_raw: '交易有功功率',
+       mapping_status: CONFIRMED, batch_id: RUN-TEST}
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, 交易有功功率]
+      rows: []

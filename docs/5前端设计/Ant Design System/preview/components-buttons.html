@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-family); background: #fff; padding: 16px 18px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .row-label { font-size: 10px; color: #aaa; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 5px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 6px; font-size: 14px; font-weight: 400; cursor: pointer; transition: all 0.2s cubic-bezier(0.645,0.045,0.355,1); white-space: nowrap; border: 1px solid transparent; user-select: none; }
+  .btn-md { height: 32px; padding: 0 15px; }
+  .btn-sm { height: 24px; padding: 0 7px; font-size: 12px; border-radius: 4px; }
+  .btn-lg { height: 40px; padding: 0 20px; border-radius: 8px; }
+
+  .btn-primary { background: #1677ff; color: #fff; border-color: #1677ff; }
+  .btn-primary:hover { background: #4096ff; border-color: #4096ff; }
+  .btn-default { background: #fff; color: rgba(0,0,0,0.88); border-color: #d9d9d9; }
+  .btn-default:hover { color: #1677ff; border-color: #1677ff; }
+  .btn-dashed { background: #fff; color: rgba(0,0,0,0.88); border: 1px dashed #d9d9d9; }
+  .btn-dashed:hover { color: #1677ff; border-color: #1677ff; }
+  .btn-text { background: transparent; color: rgba(0,0,0,0.88); border-color: transparent; }
+  .btn-text:hover { background: rgba(0,0,0,0.06); }
+  .btn-link { background: transparent; color: #1677ff; border-color: transparent; }
+  .btn-link:hover { color: #4096ff; }
+  .btn-danger { background: #ff4d4f; color: #fff; border-color: #ff4d4f; }
+  .btn-danger:hover { background: #ff7875; border-color: #ff7875; }
+  .btn-disabled { background: rgba(0,0,0,0.04); color: rgba(0,0,0,0.25); border-color: #d9d9d9; cursor: not-allowed; }
+  .btn-round { border-radius: 9999px; }
+  .btn-ghost { background: transparent; color: #1677ff; border-color: #1677ff; }
+  .btn-ghost:hover { background: rgba(22,119,255,0.06); }
+</style>
+</head>
+<body>
+  <div class="row-label">Variants</div>
+  <div class="row">
+    <button class="btn btn-md btn-primary">Primary</button>
+    <button class="btn btn-md btn-default">Default</button>
+    <button class="btn btn-md btn-dashed">Dashed</button>
+    <button class="btn btn-md btn-text">Text</button>
+    <button class="btn btn-md btn-link">Link</button>
+    <button class="btn btn-md btn-ghost">Ghost</button>
+  </div>
+
+  <div class="row-label">Status</div>
+  <div class="row">
+    <button class="btn btn-md btn-danger">Danger</button>
+    <button class="btn btn-md btn-disabled" disabled>Disabled</button>
+    <button class="btn btn-md btn-primary" style="opacity:0.65;cursor:default">Loading…</button>
+  </div>
+
+  <div class="row-label">Sizes</div>
+  <div class="row" style="align-items:center">
+    <button class="btn btn-lg btn-primary">Large</button>
+    <button class="btn btn-md btn-primary">Middle</button>
+    <button class="btn btn-sm btn-primary">Small</button>
+  </div>
+
+  <div class="row-label">Shape</div>
+  <div class="row">
+    <button class="btn btn-md btn-primary btn-round">Round Button</button>
+    <button class="btn btn-md btn-default btn-round">Round Default</button>
+    <button class="btn btn-md btn-primary" style="width:32px;padding:0;border-radius:50%">+</button>
+    <button class="btn btn-md btn-default" style="width:32px;padding:0;border-radius:50%">?</button>
+  </div>
+</body>
+</html>

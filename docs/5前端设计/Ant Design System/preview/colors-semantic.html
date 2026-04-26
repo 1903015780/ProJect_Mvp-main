@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-family); background: #fff; padding: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; }
+  .card { border-radius: 6px; overflow: hidden; border: 1px solid #f0f0f0; }
+  .card-main { height: 48px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; color: #fff; }
+  .card-row { display: flex; height: 20px; }
+  .card-row div { flex: 1; }
+  .card-name { font-size: 11px; color: #666; padding: 6px 8px 4px; font-weight: 600; }
+  .card-hex { font-size: 10px; color: #999; padding: 0 8px 6px; font-family: monospace; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="card">
+    <div class="card-main" style="background:#1677ff">Primary</div>
+    <div class="card-row">
+      <div style="background:#e6f4ff"></div>
+      <div style="background:#bae0ff"></div>
+      <div style="background:#91caff"></div>
+      <div style="background:#4096ff"></div>
+      <div style="background:#1677ff"></div>
+      <div style="background:#0958d9"></div>
+      <div style="background:#003eb3"></div>
+    </div>
+    <div class="card-name">Blue</div>
+    <div class="card-hex">#1677ff</div>
+  </div>
+  <div class="card">
+    <div class="card-main" style="background:#52c41a">Success</div>
+    <div class="card-row">
+      <div style="background:#f6ffed"></div>
+      <div style="background:#b7eb8f"></div>
+      <div style="background:#73d13d"></div>
+      <div style="background:#52c41a"></div>
+      <div style="background:#389e0d"></div>
+      <div style="background:#237804"></div>
+      <div style="background:#135200"></div>
+    </div>
+    <div class="card-name">Green</div>
+    <div class="card-hex">#52c41a</div>
+  </div>
+  <div class="card">
+    <div class="card-main" style="background:#faad14;color:rgba(0,0,0,0.85)">Warning</div>
+    <div class="card-row">
+      <div style="background:#fffbe6"></div>
+      <div style="background:#ffe58f"></div>
+      <div style="background:#ffc53d"></div>
+      <div style="background:#faad14"></div>
+      <div style="background:#d48806"></div>
+      <div style="background:#ad6800"></div>
+      <div style="background:#613400"></div>
+    </div>
+    <div class="card-name">Gold</div>
+    <div class="card-hex">#faad14</div>
+  </div>
+  <div class="card">
+    <div class="card-main" style="background:#ff4d4f">Error</div>
+    <div class="card-row">
+      <div style="background:#fff1f0"></div>
+      <div style="background:#ffa39e"></div>
+      <div style="background:#ff7875"></div>
+      <div style="background:#ff4d4f"></div>
+      <div style="background:#f5222d"></div>
+      <div style="background:#cf1322"></div>
+      <div style="background:#820014"></div>
+    </div>
+    <div class="card-name">Red</div>
+    <div class="card-hex">#ff4d4f</div>
+  </div>
+</div>
+</body>
+</html>

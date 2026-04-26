@@ -1,0 +1,21 @@
+rule:
+  id: A14
+  name: verified_has_rt_point
+  layer: A
+  severity: WARN
+  check: sql
+  sql: |
+    SELECT point_id FROM std_point_catalog
+    WHERE is_verified = TRUE AND (rt_point_id IS NULL OR rt_point_id = '')
+
+positive:   # is_verified=TRUE 但 rt_point_id 为空
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       is_verified: true, rt_point_id: '', batch_id: RUN-TEST}
+
+negative:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       is_verified: true, rt_point_id: 'PT001', batch_id: RUN-TEST}

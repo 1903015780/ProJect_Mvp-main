@@ -1,0 +1,31 @@
+rule:
+  id: D04
+  name: sudden_jump
+  layer: D
+  severity: WARN
+  check: delta_threshold
+  source_file: placeholder.xlsx
+  sheet: sheet1
+  ts_column: OCCUR_TIME
+  expected_freq_minutes: 5
+  columns: [CUR_022]
+  rate_threshold: 0.5
+  abs_threshold_mw: 500
+
+# positive：10 → 1000，abs_delta=990 > 500；rate=99 > 0.5
+positive:
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, CUR_022]
+      rows:
+        - ['2024-12-09 11:40:00', '10']
+        - ['2024-12-09 11:45:00', '1000']
+
+# negative：10 → 11，abs_delta=1, rate=0.1
+negative:
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, CUR_022]
+      rows:
+        - ['2024-12-09 11:40:00', '10']
+        - ['2024-12-09 11:45:00', '11']

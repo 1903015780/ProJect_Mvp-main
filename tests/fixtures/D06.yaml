@@ -1,0 +1,25 @@
+rule:
+  id: D06
+  name: duplicate_timestamp
+  layer: D
+  severity: ERROR
+  check: duplicate_key
+  source_file: placeholder.xlsx
+  sheet: sheet1
+  key_column: OCCUR_TIME
+
+positive:
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, CUR_022]
+      rows:
+        - ['2024-12-09 11:40:00', '10']
+        - ['2024-12-09 11:40:00', '11']  # 重复
+
+negative:
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, CUR_022]
+      rows:
+        - ['2024-12-09 11:40:00', '10']
+        - ['2024-12-09 11:45:00', '11']

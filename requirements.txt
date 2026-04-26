@@ -1,0 +1,19 @@
+# 数据底座项目 — Phase 1 本地验证依赖
+# 安装：pip install -r requirements.txt
+# Python: >=3.10（开发环境实测 3.10.12）
+# 技术栈来源：CLAUDE.md（DuckDB + Python + Pandas + openpyxl）
+# 版本策略：~=X.Y.Z 表示锁定到当前 minor 线，仅允许补丁更新
+#           保证 schema 行为与质检结果可复现
+
+duckdb~=1.5.2
+sqlparse~=0.5.5
+pandas~=2.3.1
+openpyxl~=3.1.5
+PyYAML~=6.0.2
+
+# 测试
+pytest~=9.0.1
+
+# 前端说明
+# Ant Design 前端依赖不通过 pip 安装。
+# 统一在 front-end/package.json 中管理，并在 front-end/ 目录执行 npm install。

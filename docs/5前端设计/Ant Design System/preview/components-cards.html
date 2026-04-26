@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-family); background: #f5f5f5; padding: 14px 16px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .row-label { font-size: 10px; color: #aaa; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 6px; }
+
+  .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.03),0 1px 6px -1px rgba(0,0,0,0.02),0 2px 4px rgba(0,0,0,0.02); overflow: hidden; }
+  .card-basic { width: 200px; }
+  .card-cover img { width: 100%; height: 80px; object-fit: cover; display: block; background: linear-gradient(135deg, #e6f4ff 0%, #bae0ff 100%); }
+  .card-cover-placeholder { width: 100%; height: 80px; background: linear-gradient(135deg, #e6f4ff 0%, #d6e4ff 100%); display: flex; align-items: center; justify-content: center; }
+  .card-body { padding: 12px; }
+  .card-title { font-size: 14px; font-weight: 600; color: rgba(0,0,0,0.88); margin-bottom: 4px; }
+  .card-desc { font-size: 12px; color: rgba(0,0,0,0.45); line-height: 1.5; }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid #f0f0f0; }
+  .card-meta span { font-size: 11px; color: rgba(0,0,0,0.45); }
+  .card-action { color: #1677ff; font-size: 12px; cursor: pointer; }
+  .card-action:hover { color: #4096ff; }
+
+  .card-bordered { border: 1px solid #f0f0f0; box-shadow: none; }
+  .card-hoverable { transition: box-shadow 0.2s, transform 0.2s; cursor: pointer; }
+  .card-hoverable:hover { box-shadow: 0 3px 6px -4px rgba(0,0,0,0.12),0 6px 16px rgba(0,0,0,0.08); transform: translateY(-1px); }
+
+  .card-stat { width: 140px; }
+  .stat-label { font-size: 12px; color: rgba(0,0,0,0.45); margin-bottom: 4px; }
+  .stat-value { font-size: 24px; font-weight: 600; color: rgba(0,0,0,0.88); line-height: 1.2; }
+  .stat-extra { font-size: 11px; color: #52c41a; margin-top: 3px; }
+</style>
+</head>
+<body>
+  <div class="row-label">Card Variants</div>
+  <div class="row">
+    <div class="card card-basic">
+      <div class="card-cover-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#91caff" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Card Title</div>
+        <div class="card-desc">Secondary content and description text.</div>
+        <div class="card-meta"><span>2024-01-15</span><span class="card-action">More →</span></div>
+      </div>
+    </div>
+    <div class="card card-basic card-bordered card-hoverable">
+      <div class="card-body">
+        <div class="card-title">Bordered Card</div>
+        <div class="card-desc">Hover to see elevation. Uses border instead of shadow at rest.</div>
+        <div class="card-meta"><span>Author: Admin</span><span class="card-action">Edit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row-label">Stat Cards</div>
+  <div class="row">
+    <div class="card card-stat">
+      <div class="card-body">
+        <div class="stat-label">Total Users</div>
+        <div class="stat-value">128,430</div>
+        <div class="stat-extra">↑ 12.5% vs last month</div>
+      </div>
+    </div>
+    <div class="card card-stat">
+      <div class="card-body">
+        <div class="stat-label">Revenue</div>
+        <div class="stat-value" style="color:#1677ff">¥89.2K</div>
+        <div class="stat-extra" style="color:#ff4d4f">↓ 3.1% vs last month</div>
+      </div>
+    </div>
+    <div class="card card-stat">
+      <div class="card-body">
+        <div class="stat-label">Active Sessions</div>
+        <div class="stat-value">3,421</div>
+        <div class="stat-extra" style="color:#52c41a">↑ 8.0% today</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

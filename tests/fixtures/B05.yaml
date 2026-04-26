@@ -1,0 +1,35 @@
+rule:
+  id: B05
+  name: evidence_layer_coverage
+  layer: B
+  severity: WARN
+  check: evidence_layer_count
+  min_layers: 4
+  special:
+    - match: "CUR_053"
+      in: [point_name_raw, indicator_code]
+      min_rows: 5
+
+# positive：只有 1 层证据（< min_layers=4）
+positive:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T, point_name_raw: 普通,
+       md_entity_type: S, md_code: '30000241', batch_id: RUN-TEST}
+  std_point_evidence:
+    - {evidence_id: EV-1, point_id: PT-T1, layer: 'SPIC桥接',
+       source_file: f.xlsx, batch_id: RUN-TEST}
+
+# negative：4 层全齐
+negative:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T, point_name_raw: 普通,
+       md_entity_type: S, md_code: '30000241', batch_id: RUN-TEST}
+  std_point_evidence:
+    - {evidence_id: EV-1, point_id: PT-T1, layer: 'SPIC桥接',
+       source_file: f.xlsx, batch_id: RUN-TEST}
+    - {evidence_id: EV-2, point_id: PT-T1, layer: 'CUR明细',
+       source_file: f.xlsx, batch_id: RUN-TEST}
+    - {evidence_id: EV-3, point_id: PT-T1, layer: '候选测点',
+       source_file: f.xlsx, batch_id: RUN-TEST}
+    - {evidence_id: EV-4, point_id: PT-T1, layer: '辅助复用',
+       source_file: f.xlsx, batch_id: RUN-TEST}

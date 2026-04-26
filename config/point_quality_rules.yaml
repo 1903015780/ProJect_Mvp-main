@@ -1,0 +1,398 @@
+# 测点质量检核配置 — v2 governance (2026-04-21)
+# 规则说明见 docs/3质量检核/测点质量检核规则详表.md
+# task 机制见 docs/3质量检核/测点质量检核批处理任务设计.md
+#
+# id/name 约定：短 id（A01）做身份与引用；name 存工程可读名；
+# display_name / business_purpose / decision_impact 供治理驾驶舱展示。
+
+version: 2
+
+task_types:
+  DATA_GOVERNANCE:
+    display_name: 常规数据治理
+    summary: 面向真实规则执行、批次追踪和风险回看。
+    enabled_for_execution: true
+
+  POINT_NAMING:
+    display_name: 测点命名检核
+    summary: 标准测点命名规范的展示实例，当前不接入执行。
+    enabled_for_execution: false
+
+rules:
+  # ===== Layer A: 测点主表身份/结构（10 条）=====
+  - id: A01
+    name: required_fields
+    display_name: 主表关键字段必须齐全
+    business_purpose: 确保标准测点身份、站码和批次追溯字段完整。
+    decision_impact: 缺任一关键字段时，测点无法进入后续桥接和结果回查。
+    layer: A
+    severity: ERROR
+    check: not_null
+    target: std_point_catalog
+    columns: [point_id, station_code, md_entity_type, md_code, point_name_std, batch_id]
+
+  - id: A02
+    name: md_entity_type_enum
+    display_name: 关联对象类型必须落在标准枚举
+    business_purpose: 约束测点挂接对象只使用标准实体类型。
+    decision_impact: 类型口径错误会导致主数据对象挂错层级。
+    layer: A
+    severity: ERROR
+    check: value_in_dict
+    target: std_point_catalog
+    column: md_entity_type
+    dict_type: ENTITY_TYPE
+
+  - id: A03
+    name: md_code_polymorphic_fk
+    display_name: 关联对象编码必须能回挂主数据
+    business_purpose: 校验 md_code 与实体类型的多态主数据外键关系。
+    decision_impact: 外键失配时，测点的业务归属对象不可信。
+    layer: A
+    severity: ERROR
+    check: polymorphic_fk
+    target: std_point_catalog
+    routing:
+      U: md_unit.md_code
+      S: md_station.md_code
+      P: md_site_phase.md_code
+      # 其余 15 种 → md_equipment.md_code 且 md_equipment.entity_type == md_entity_type
+
+  - id: A04
+    name: rt_point_id_string_discipline
+    display_name: 实时接口点号必须保持字符串纪律
+    business_purpose: 防止 rt_point_id 因数值中转出现科学计数法和精度污染。
+    decision_impact: 实时接口锚点失真时，后续实时映射不可用。
+    layer: A
+    severity: ERROR
+    check: regex
+    target: std_point_catalog
+    column: rt_point_id
+    pattern: '^[0-9A-Za-z_-]+$'
+    reject_pattern: '[eE]\+|\.0$'
+
+  - id: A05
+    name: station_code_spic_format
+    display_name: 站码必须符合 SPIC 试点格式
+    business_purpose: 统一试点场站编码口径。
+    decision_impact: 站码失真会直接影响场站归属和统计范围。
+    layer: A
+    severity: ERROR
+    check: regex
+    target: std_point_catalog
+    column: station_code
+    pattern: '^SPICJSCZ\d{3}$'
+
+  - id: A07
+    name: uniqueness_family
+    display_name: 标准测点 ID 与实时点号必须唯一
+    business_purpose: 防止同一身份或同一实时点号重复挂接多个测点。
+    decision_impact: 重复身份会让桥接和结果汇总出现歧义。
+    layer: A
+    severity: ERROR
+    check: uniqueness_family
+    target: std_point_catalog
+    rules:
+      - {column: point_id, mode: strict}
+      - {column: rt_point_id, mode: not_null}
+
+  - id: A09
+    name: indicator_code_in_catalog
+    display_name: 指标编码必须能回挂指标目录
+    business_purpose: 保证测点声明的 indicator_code 在指标配置中存在。
+    decision_impact: 指标编码失配时，测点无法参与指标加工。
+    layer: A
+    severity: ERROR
+    check: sql
+    sql: |
+      SELECT point_id, indicator_code FROM std_point_catalog p
+      WHERE indicator_code IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM cfg_indicator i WHERE i.indicator_code = p.indicator_code)
+
+  - id: A10
+    name: unit_canonical
+    display_name: 测点单位必须使用标准单位口径
+    business_purpose: 保持测点单位与指标单位目录一致。
+    decision_impact: 单位口径错误会直接影响数值解释和换算。
+    layer: A
+    severity: ERROR
+    check: value_in_dict
+    target: std_point_catalog
+    column: unit
+    dict_type: INDICATOR_UNIT
+
+  - id: A13
+    name: mapping_status_enum
+    display_name: 映射状态必须落在治理状态枚举
+    business_purpose: 统一确认、待核实、未匹配三种治理状态。
+    decision_impact: 状态口径漂移会让任务结论不可比较。
+    layer: A
+    severity: ERROR
+    check: value_in_set
+    target: std_point_catalog
+    column: mapping_status
+    values: [CONFIRMED, PENDING, UNMATCHED]
+
+  - id: A14
+    name: verified_has_rt_point
+    display_name: 已核实名点必须具备实时点号
+    business_purpose: 提醒已核实测点补齐实时接口锚点。
+    decision_impact: 核实名点缺实时点号时，实时侧接入准备度不足。
+    layer: A
+    severity: WARN
+    check: sql
+    sql: |
+      SELECT point_id FROM std_point_catalog
+      WHERE is_verified = TRUE AND (rt_point_id IS NULL OR rt_point_id = '')
+
+  # ===== Layer B: 证据链（4 条）=====
+  - id: B01
+    name: evidence_point_id_fk
+    display_name: 证据链记录必须能回挂标准测点
+    business_purpose: 防止孤立证据记录污染治理结论。
+    decision_impact: 孤立证据无法支持测点映射裁决。
+    layer: B
+    severity: ERROR
+    check: sql
+    sql: |
+      SELECT e.point_id FROM std_point_evidence e
+      LEFT JOIN std_point_catalog c ON c.point_id = e.point_id
+      WHERE c.point_id IS NULL
+
+  - id: B02
+    name: evidence_layer_enum
+    display_name: 证据层级必须使用标准来源层
+    business_purpose: 统一 SPIC 桥接、CUR 明细、候选测点、辅助复用四类来源。
+    decision_impact: 层级口径错乱时，证据覆盖率无法比较。
+    layer: B
+    severity: ERROR
+    check: value_in_set
+    target: std_point_evidence
+    column: layer
+    values: [SPIC桥接, CUR明细, 候选测点, 辅助复用]
+
+  - id: B03
+    name: evidence_verdict_enum
+    display_name: 证据裁决必须使用标准 verdict
+    business_purpose: 统一证据链裁决状态。
+    decision_impact: 裁决口径不一致时，任务报告无法做治理判断。
+    layer: B
+    severity: ERROR
+    check: value_in_set
+    target: std_point_evidence
+    column: verdict
+    values: [CONFIRMED, PENDING, UNMATCHED]
+
+  - id: B05
+    name: evidence_layer_coverage
+    display_name: 证据链必须满足最小覆盖层数
+    business_purpose: 保证试点测点具备足够证据支撑。
+    decision_impact: 证据层数不足时，测点结论不能进入高可信状态。
+    layer: B
+    severity: WARN
+    check: evidence_layer_count
+    min_layers: 4
+    special:
+      - match: "CUR_053"
+        in: [point_name_raw, indicator_code]
+        min_rows: 5
+
+  # ===== Layer C: 测点 ↔ 时序桥接（3 条）=====
+  - id: C01
+    name: xlsx_header_maps_to_catalog
+    display_name: 时序文件列头必须能映射到标准测点
+    business_purpose: 保证接入前的列头和标准测点目录一致。
+    decision_impact: 列头无法映射时，时序值无法安全装载。
+    layer: C
+    severity: ERROR
+    check: excel_header_bridge
+    source_file: docs/1主数据初始化/测点-交易有功功率查询结果导出.xlsx
+    sheet: sheet1
+    id_column: OCCUR_TIME
+    value_columns_match_against: [indicator_code, point_name_raw]
+
+  - id: C02
+    name: pilot_stations_full_coverage
+    display_name: 试点场站必须完成 TRD-001 全覆盖
+    business_purpose: 检查三座试点场站都已配置可用的 TRD-001 测点。
+    decision_impact: 某场站缺测点时，试点验收不能通过。
+    layer: C
+    severity: ERROR
+    check: sql
+    sql: |
+      SELECT s.station_code FROM md_station s
+      WHERE s.station_code IN ('SPICJSCZ003','SPICJSCZ012','SPICJSCZ037')
+        AND NOT EXISTS (
+          SELECT 1 FROM std_point_catalog c
+          WHERE c.station_code = s.station_code
+            AND c.indicator_code = 'JS-DG-TRD-001'
+            AND c.rt_point_id IS NOT NULL
+        )
+
+  - id: C03
+    name: rt_point_id_resolvable
+    display_name: 时序列头对应测点不得仍是未匹配状态
+    business_purpose: 确保即使列头能映射，也不会回到未匹配测点。
+    decision_impact: 命中的测点若仍未匹配，实时桥接结论仍不可用。
+    layer: C
+    severity: ERROR
+    check: excel_header_bridge
+    source_file: docs/1主数据初始化/测点-交易有功功率查询结果导出.xlsx
+    sheet: sheet1
+    id_column: OCCUR_TIME
+    value_columns_match_against: [indicator_code, point_name_raw]
+    require_mapping_status_not: [UNMATCHED]
+
+  # ===== Layer D: 时序值本体（4 条，只读只报）=====
+  - id: D02
+    name: out_of_range
+    display_name: 时序值不得超出标准阈值
+    business_purpose: 识别越界的时序样本。
+    decision_impact: 越界值会直接影响指标结果可信度。
+    layer: D
+    severity: WARN
+    check: range_from_catalog
+    ts_column_to_point_id:
+      CUR_022: PT-SPICJSCZ003-TRD001
+      CUR_037: PT-SPICJSCZ012-TRD001
+      CUR_053: PT-SPICJSCZ037-TRD001
+
+  - id: D04
+    name: sudden_jump
+    display_name: 相邻样本突变需要重点复核
+    business_purpose: 识别疑似采集异常或物理不合理的突变。
+    decision_impact: 连续突变过多时，时序可信度下降。
+    layer: D
+    severity: WARN
+    check: delta_threshold
+    ts_column: OCCUR_TIME
+    expected_freq_minutes: 5
+    columns: [CUR_022, CUR_037, CUR_053]
+    rate_threshold: 0.5
+    abs_threshold_mw: 500
+
+  - id: D06
+    name: duplicate_timestamp
+    display_name: 时间戳不得重复
+    business_purpose: 识别同一时间粒度重复入值。
+    decision_impact: 重复时间戳会让结果汇总口径不稳定。
+    layer: D
+    severity: ERROR
+    check: duplicate_key
+    key_column: OCCUR_TIME
+
+  - id: D08
+    name: timestamp_gaps
+    display_name: 时间序列应保持固定采样连续性
+    business_purpose: 识别 5 分钟采样的断档。
+    decision_impact: 时间断档会直接影响结果连续性判断。
+    layer: D
+    severity: WARN
+    check: timestamp_gaps
+    key_column: OCCUR_TIME
+    expected_freq_minutes: 5
+
+  # ===== Showcase Layer N: 测点命名检核（展示实例，不执行）=====
+  - id: N01
+    name: naming_prefix_matches_station
+    display_name: 标准点名应体现站码前缀
+    business_purpose: 展示标准点名需要与站点上下文保持一致。
+    decision_impact: 命名前缀漂移时，人工核对成本显著上升。
+    layer: N
+    severity: WARN
+    check: showcase_only
+    target: std_point_catalog
+
+  - id: N02
+    name: naming_contains_business_subject
+    display_name: 标准点名应包含业务主体
+    business_purpose: 展示标准点名中应包含设备或业务主体描述。
+    decision_impact: 缺主体描述时，同名测点难以区分。
+    layer: N
+    severity: WARN
+    check: showcase_only
+    target: std_point_catalog
+
+  - id: N03
+    name: naming_suffix_matches_indicator
+    display_name: 标准点名尾缀应体现指标语义
+    business_purpose: 展示标准点名需要与关联指标语义保持一致。
+    decision_impact: 尾缀语义不一致时，跨表核对容易误判。
+    layer: N
+    severity: WARN
+    check: showcase_only
+    target: std_point_catalog
+
+tasks:
+  default:
+    display_name: 全量扫描
+    description: 全量扫描（v1 shipping 21 条）
+    task_type: DATA_GOVERNANCE
+    enabled_for_execution: true
+    decision_summary: 用于整体回看主数据、证据链、桥接和时序风险。
+    report_mode: batch_or_legacy
+    rules: [A01,A02,A03,A04,A05,A07,A09,A10,A13,A14,
+            B01,B02,B03,B05,
+            C01,C02,C03,
+            D02,D04,D06,D08]
+
+  master_data_health:
+    display_name: 主数据快速体检
+    description: 主数据入库后快速体检（Layer A 硬约束）
+    task_type: DATA_GOVERNANCE
+    enabled_for_execution: true
+    decision_summary: 主数据批次完成后优先确认身份、外键和编码纪律。
+    report_mode: batch_or_legacy
+    rules: [A01,A02,A03,A04,A05,A07,A09,A10,A13]
+    # A14 属建议类（WARN），本任务不跑
+
+  evidence_check:
+    display_name: 证据链独立体检
+    description: 证据链独立体检（Layer B）
+    task_type: DATA_GOVERNANCE
+    enabled_for_execution: true
+    decision_summary: 用于核对证据层覆盖率和裁决状态是否满足治理要求。
+    report_mode: batch_or_legacy
+    rules: [B01,B02,B03,B05]
+
+  bridge_check:
+    display_name: 接入前桥接校验
+    description: 新时序文件接入前对账（测点身份 + 桥接）
+    task_type: DATA_GOVERNANCE
+    enabled_for_execution: true
+    decision_summary: 在新时序接入前确认列头、站点覆盖和匹配状态。
+    report_mode: batch_or_legacy
+    rules: [A03,A04,C01,C02,C03]
+
+  timeseries_only:
+    display_name: 时序值冒烟扫描
+    description: 只跑 Layer D（时序值本体，冒烟用）
+    task_type: DATA_GOVERNANCE
+    enabled_for_execution: true
+    decision_summary: 用于单独观察时序值越界、突变和时间连续性风险。
+    report_mode: batch_or_legacy
+    rules: [D02,D04,D06,D08]
+
+  trd001_acceptance:
+    display_name: TRD-001 试点验收
+    description: TRD-001 试点验收，WARN 升 ERROR
+    task_type: DATA_GOVERNANCE
+    enabled_for_execution: true
+    decision_summary: 面向试点验收场景，把关键 WARN 升级为 ERROR。
+    report_mode: batch_or_legacy
+    extends: [master_data_health, evidence_check, bridge_check, timeseries_only]
+    rules: [A14]
+    overrides:
+      A14: {severity: ERROR}
+      B05: {severity: ERROR}
+      D04: {severity: ERROR}
+      D08: {severity: ERROR}
+
+  point_naming_showcase:
+    display_name: 测点命名检核
+    description: 标准测点命名规范展示实例（不接入执行）
+    task_type: POINT_NAMING
+    enabled_for_execution: false
+    decision_summary: 仅用于展示命名规范类治理任务的规则清单与报告结构。
+    report_mode: showcase_template
+    rules: [N01,N02,N03]

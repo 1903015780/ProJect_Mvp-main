@@ -1,0 +1,34 @@
+rule:
+  id: D02
+  name: out_of_range
+  layer: D
+  severity: WARN
+  check: range_from_catalog
+  source_file: placeholder.xlsx
+  sheet: sheet1
+  ts_column_to_point_id:
+    CUR_022: PT-T1
+
+# positive：xlsx 值 500 > catalog max 200
+positive:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       value_min: 0.0, value_max: 200.0, unit: MW, batch_id: RUN-TEST}
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, CUR_022]
+      rows:
+        - ['2024-12-09 11:40:00', '500']
+
+# negative：值 100 在 [0,200]
+negative:
+  std_point_catalog:
+    - {point_id: PT-T1, station_code: SPICJSCZ003, point_name_std: T,
+       md_entity_type: S, md_code: '30000241',
+       value_min: 0.0, value_max: 200.0, unit: MW, batch_id: RUN-TEST}
+  _xlsx:
+    sheet1:
+      header: [OCCUR_TIME, CUR_022]
+      rows:
+        - ['2024-12-09 11:40:00', '100']

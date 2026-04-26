@@ -1,0 +1,30 @@
+version: 1
+
+tasks:
+  _trd001_base:
+    hidden: true
+    description: TRD-001 元数据注册基线
+    steps: [register]
+
+  demo:
+    description: 首次上手演示，一条路径跑通 TRD-001 样例结果与验收
+    extends: [_trd001_base]
+    steps: [load_sample_raw, compute, verify]
+
+  demo_h1:
+    description: 基于 TRD-001 结果生成 1 小时汇总样例结果与验收
+    steps: [register, compute, verify]
+
+  run:
+    description: 基于现有 ts_raw_value 计算 TRD-001 指标结果
+    extends: [_trd001_base]
+    steps: [compute]
+
+  verify:
+    description: 对最新或指定批次的 TRD-001 结果做验收
+    steps: [verify]
+
+  backfill:
+    description: 指定时间范围重算并验收 TRD-001
+    extends: [run]
+    steps: [verify]

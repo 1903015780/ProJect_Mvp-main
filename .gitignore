@@ -1,0 +1,31 @@
+.DS_Store
+Thumbs.db
+
+.claude/
+.codex/
+.gemini/
+.tooling/
+.vendor-py/
+tmp/
+
+# Frontend workspace
+front-end/node_modules/
+front-end/dist/
+front-end/.vite/
+front-end/.cache/
+front-end/*.tsbuildinfo
+front-end/vite.config.js
+front-end/vite.config.d.ts
+
+__pycache__/
+*.py[cod]
+
+# Local generated database artifacts
+data/db/*.duckdb
+data/output/
+
+# Temporary Office lock files
+~$*.xlsx
+~$*.xls
+~$*.docx
+.gstack/

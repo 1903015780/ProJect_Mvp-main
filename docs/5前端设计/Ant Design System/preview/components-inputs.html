@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-family); background: #fff; padding: 16px 18px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: flex-start; }
+  .row-label { font-size: 10px; color: #aaa; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .input { height: 32px; padding: 0 11px; border: 1px solid #d9d9d9; border-radius: 6px; font-size: 14px; color: rgba(0,0,0,0.88); outline: none; font-family: inherit; background: #fff; width: 180px; transition: all 0.2s; }
+  .input:focus { border-color: #1677ff; box-shadow: 0 0 0 2px rgba(22,119,255,0.2); }
+  .input::placeholder { color: rgba(0,0,0,0.25); }
+  .input-error { border-color: #ff4d4f; }
+  .input-error:focus { box-shadow: 0 0 0 2px rgba(255,77,79,0.2); }
+  .input-disabled { background: rgba(0,0,0,0.04); color: rgba(0,0,0,0.25); cursor: not-allowed; border-color: #d9d9d9; }
+  .input-sm { height: 24px; font-size: 12px; border-radius: 4px; }
+  .input-lg { height: 40px; font-size: 16px; border-radius: 8px; }
+  .input-group { display: flex; }
+  .input-group .input { border-radius: 0; border-right: none; flex: 1; }
+  .input-group .btn { border-radius: 0 6px 6px 0; height: 32px; padding: 0 12px; background: #1677ff; color: #fff; border: none; cursor: pointer; font-size: 14px; }
+  .input-addon { display: flex; align-items: center; }
+  .addon { background: rgba(0,0,0,0.02); border: 1px solid #d9d9d9; height: 32px; padding: 0 11px; font-size: 14px; color: rgba(0,0,0,0.65); display: flex; align-items: center; }
+  .addon-left { border-right: none; border-radius: 6px 0 0 6px; }
+  .addon-right { border-left: none; border-radius: 0 6px 6px 0; }
+  .addon-input { border-radius: 0; flex: 1; }
+  select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; cursor: pointer; }
+  textarea.input { height: auto; padding: 4px 11px; resize: vertical; min-height: 60px; }
+</style>
+</head>
+<body>
+  <div class="row-label">Text Input</div>
+  <div class="row">
+    <input class="input" placeholder="Basic input" />
+    <input class="input" value="With value" />
+    <input class="input input-error" value="Error state" />
+    <input class="input input-disabled" value="Disabled" disabled />
+  </div>
+
+  <div class="row-label">Sizes</div>
+  <div class="row" style="align-items:center">
+    <input class="input input-sm" placeholder="Small" />
+    <input class="input" placeholder="Middle" />
+    <input class="input input-lg" placeholder="Large" />
+  </div>
+
+  <div class="row-label">With Addon</div>
+  <div class="row">
+    <div class="input-addon">
+      <div class="addon addon-left">https://</div>
+      <input class="input addon-input" placeholder="example.com" />
+    </div>
+    <div class="input-group">
+      <input class="input" placeholder="Search…" />
+      <button class="btn">Search</button>
+    </div>
+  </div>
+
+  <div class="row-label">Select & Textarea</div>
+  <div class="row">
+    <select class="input">
+      <option>Option A</option>
+      <option>Option B</option>
+    </select>
+    <textarea class="input" placeholder="Multi-line input…" style="width:200px"></textarea>
+  </div>
+</body>
+</html>
